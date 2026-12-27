@@ -360,6 +360,7 @@ main{margin:0!important;padding:0!important;max-width:none!important}
 .gbox button[hidden]{display:none}.gbox select,.gbox input,.gbox>button{width:100%;min-height:46px}.glogo{font-size:2.4rem}.gu{border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:start}.gu small{display:block}.gu div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#gm{color:var(--bad);margin:0;min-height:1.4em}
 #contact{position:fixed;inset:0;z-index:210;display:none;overflow:auto;padding:16px;background:rgba(2,10,23,.75)}#contact textarea{min-height:110px}@media print{#contact{display:none!important}}
 #gout{position:fixed;bottom:12px;left:12px;z-index:60;display:none}@media print{#gate,#gout{display:none!important}}
+.plan{display:flex;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:right}.gbox .plan input{width:18px;height:18px;min-height:0;flex:none;margin:0}.plan span{display:flex;flex-direction:column}#contact .gbox{max-height:92vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -511,6 +512,7 @@ let K = 'shop-v1';
 let D = DFLT();
 let onSaved = () => {};
 let syncState = '';
+let manualSync = false;
 function loadAccounts() {
 try { accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]'); } catch { accounts = []; }
 if (!Array.isArray(accounts)) accounts = [];
@@ -1981,7 +1983,7 @@ ${btn('تصدير المنتجات CSV','exportProductsCsv')}
 ${btn('تصدير المبيعات CSV','exportSalesCsv')}
 ${btn('تصدير الزبائن والموردين CSV','exportPartiesCsv')}
 </div>
-<small style="display:block;margin-top:8px">البيانات تُحفظ على الجهاز وتُزامن مع السحابة. يُنصح بتنزيل نسخة احتياطية بشكل دوري وحفظها في مكان آمن.</small>
+<small style="display:block;margin-top:8px">البيانات تُحفظ على الجهاز، وتُرسل إلى السحابة حسب إعداد المزامنة في حسابك. يُنصح بتنزيل نسخة احتياطية بشكل دوري وحفظها في مكان آمن.</small>
 </div>
 `;
 }
@@ -2060,12 +2062,15 @@ ${k === 'buy' && D.orders.length ? `<span class="badge-sb" style="background:#d9
 <div class="sb-foot">
 <b>${esc(nm)}</b>
 <small>${D.products.length} منتج · ${D.sales.length} فاتورة</small>
+${manualSync ? '<button type="button" data-c="sync">☁️ مزامنة الآن</button>' : ''}
+<button type="button" data-c="plans">⭐ الخطط والترقية</button>
 <button type="button" data-c="open">✉️ تواصل مع المطور</button>
 </div>
 `;
 $('hd').innerHTML = `<div class="hin">
 ${btn('☰','menu','','mb icon-btn')}
 <span class="htitle">${TITLES[tab] || 'تسيير المحل'}</span>
+${manualSync ? '<button type="button" class="sm" data-c="sync">☁️ مزامنة</button>' : ''}
 ${btn('＋ بيع','tab','sell','p sm')}
 ${btn(`🔔${lowN ? ' ' + lowN : ''}`,'bell','','icon-btn')}
 </div>`;
@@ -2785,7 +2790,7 @@ if (savedActive && (savedActive === 'shop-v1' || accounts.some(a => a.k === save
 loadStore(initKey);
 /* ===== التفعيل والمزامنة مع قاعدة البيانات ===== */
 const API='https://uhzolxycozqteccnhydh.supabase.co/functions/v1/api';
-const ERR={bad_code:'كود التفعيل غير صحيح',disabled:'هذا الحساب موقوف، تواصل مع المطور',device_limit:'وصل هذا الكود إلى عدد الأجهزة المسموح. إضافة جهاز خاصية مدفوعة، تواصل مع المطور',unknown_device:'أُلغي تفعيل هذا الجهاز، أدخل كود التفعيل من جديد',product_limit:'تجاوزت حد المنتجات، لن تُحفظ البيانات في السحابة حتى يزيد المطور الحد',scan_locked:'تصوير الفاتورة خاصية مدفوعة',no_api_key:'لم يربط المطور مفتاح API بعد',bad_api_key:'مفتاح API غير صالح، تواصل مع المطور',scan_quota:'انتهت عمليات التصوير لهذا الشهر',unreadable:'تعذرت قراءة الفاتورة، جرّب صورة أوضح',too_big:'الملف أو البيانات أكبر من الحد المسموح',offline:'لا يوجد اتصال بالإنترنت'};
+const ERR={bad_code:'كود التفعيل غير صحيح',disabled:'هذا الحساب موقوف، تواصل مع المطور',device_limit:'وصل هذا الكود إلى عدد الأجهزة المسموح. إضافة جهاز خاصية مدفوعة، تواصل مع المطور',unknown_device:'أُلغي تفعيل هذا الجهاز، أدخل كود التفعيل من جديد',product_limit:'تجاوزت حد المنتجات، لن تُحفظ البيانات في السحابة حتى ترقّي خطتك',scan_locked:'تصوير الفاتورة خاصية مدفوعة',no_api_key:'لم يربط المطور مفتاح API بعد',bad_api_key:'مفتاح API غير صالح، تواصل مع المطور',scan_quota:'انتهت عمليات التصوير لهذا الشهر',sync_locked:'المزامنة مقفلة لهذا الحساب',sync_manual:'المزامنة يدوية لهذا الحساب، اضغط زر المزامنة',bad_request:'تحقق من رقم الهاتف وعدد الفواتير',unreadable:'تعذرت قراءة الفاتورة، جرّب صورة أوضح',too_big:'الملف أو البيانات أكبر من الحد المسموح',offline:'لا يوجد اتصال بالإنترنت'};
 async function api(body){let res;try{res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw{code:'offline'}}
 const j=await res.json().catch(()=>({}));if(!res.ok)throw{code:j.error||'server_error'};return j}
 const errText=e=>ERR[e.code]||('حدث خطأ: '+(e.code||'غير معروف'));
@@ -2818,39 +2823,75 @@ const setSync=t=>{syncState=t;const e=$('syncLbl');if(e)e.textContent=t};
 const typing=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)||modalHtml;
 const lastSaved=()=>new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 function saveLic(id,patch){const all=rd('shop-cloud',{});all[id]={...all[id],...patch};wr('shop-cloud',all)}
-function setAccount(a){Object.assign(lic,{n:a.shop,l:a.limit,s:a.scan,left:a.scanLeft});saveLic(lic.u,{info:a})}
-async function doSync(){
+function setAccount(a){const mode=a.sync||'manual',sig=()=>[lic.mode,lic.l,lic.s,lic.left,lic.sl,lic.until,lic.n].join('|'),before=sig();
+Object.assign(lic,{n:a.shop,l:a.limit,s:a.scan,left:a.scanLeft,sl:a.scanLimit,until:a.scanUntil,mode,plans:a.plans,pending:a.pending||[],phone:a.phone||''});manualSync=mode==='manual';
+if(sig()!==before)needRender=true;saveLic(lic.u,{info:a})}
+const dirty=me=>!same(D,rd('shop-base-'+me.u,DFLT()));
+const idleLabel=me=>me.mode==='off'?'🔒 بدون إنترنت — محفوظ على الجهاز':dirty(me)?'⚠️ تغييرات لم تُزامن':'✋ مزامنة يدوية';
+const flush=()=>{if(needRender&&!typing()&&gate.style.display==='none'){needRender=false;render()}};
+let lastStatus=0;
+/* manual: المستعمل ضغط زر المزامنة. force: تحديث حالة الحساب دون انتظار */
+async function doSync(manual,force){
 const me=lic;if(!me)return;
-if(!navigator.onLine)return setSync('⚠️ بدون إنترنت — محفوظ على الجهاز');
+const auto=me.mode==='auto';
+if(!navigator.onLine){setSync(auto?'⚠️ بدون إنترنت — محفوظ على الجهاز':idleLabel(me));return manual?'offline':undefined}
 const vk='shop-ver-'+me.u,bk='shop-base-'+me.u;
-try{for(let i=0;i<4;i++){
-const base=rd(bk,DFLT()),ver=rd(vk,0),res=await api({action:'pull',token:me.token,version:ver});
+try{
+/* في المزامنة اليدوية أو القفل: نسأل عن حالة الحساب فقط ولا تُرسل بيانات المحل */
+if(!auto&&!(manual&&me.mode==='manual')){
+if(force||Date.now()-lastStatus>600000){const r=await api({action:'status',token:me.token});if(lic!==me)return;lastStatus=Date.now();setAccount(r.account)}
+setSync(idleLabel(me));flush();return}
+for(let i=0;i<4;i++){
+const base=rd(bk,DFLT()),ver=rd(vk,0),res=await api({action:'pull',token:me.token,version:ver,manual:!!manual});
 if(lic!==me)return;setAccount(res.account);
 let remote=base;
-if(res.data){remote=res.data;const before=stable(D);D=merge(base,D,remote);migrateAndFix();localStorage.setItem(K,JSON.stringify(D));wr(bk,remote);wr(vk,res.version);if(stable(D)!==before)needRender=true}
+if(res.data){remote=res.data;const before=stable(D);if(!ver&&D.shop===me.n)D.shop=DFLT().shop;D=merge(base,D,remote);migrateAndFix();localStorage.setItem(K,JSON.stringify(D));wr(bk,remote);wr(vk,res.version);if(stable(D)!==before)needRender=true}
 if(!res.version||!same(D,remote)){
-const sent=JSON.parse(JSON.stringify(D)),p=await api({action:'push',token:me.token,version:res.version,data:sent});
+const sent=JSON.parse(JSON.stringify(D)),p=await api({action:'push',token:me.token,version:res.version,data:sent,manual:!!manual});
 if(lic!==me)return;if(p.conflict)continue;wr(bk,sent);wr(vk,p.version)}
-if(needRender&&!typing()){needRender=false;render()}
-return setSync('☁️ محفوظ في السحابة '+lastSaved())}
+flush();setSync('☁️ محفوظ في السحابة '+lastSaved());return 'ok'}
 setSync('⚠️ لم تكتمل المزامنة، ستعاد')}
 catch(e){if(lic!==me)return;
 if(e.code==='unknown_device'||e.code==='disabled'){saveLic(me.u,{off:e.code});loginView();return gmsg(errText(e))}
-setSync('⚠️ '+errText(e))}}
-const sync=()=>syncing||(syncing=doSync().finally(()=>syncing=null));
+if(e.code==='sync_manual'||e.code==='sync_locked'){lastStatus=0;me.mode=e.code==='sync_locked'?'off':'manual';manualSync=me.mode==='manual';needRender=true;flush()}
+setSync(auto||manual?'⚠️ '+errText(e):idleLabel(me));return manual?e.code:undefined}}
+const sync=(manual,force)=>{if(syncing)return manual||force?syncing.then(()=>sync(manual,force)):syncing;return syncing=doSync(manual,force).finally(()=>syncing=null)};
 const queueSync=()=>{clearTimeout(syncTimer);syncTimer=setTimeout(async()=>{await syncing;sync()},1500)};
-onSaved=()=>{if(lic)queueSync()};
+onSaved=()=>{if(!lic)return;if(lic.mode==='auto')queueSync();else setSync(idleLabel(lic))};
 addEventListener('online',()=>sync());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 setInterval(()=>{if(!document.hidden)sync()},60000);
+async function syncNow(){if(!lic)return;say('جارٍ المزامنة…');const r=await sync(true);
+if(r==='ok')say('✅ تمت المزامنة','ok');else if(r)say(errText({code:r}),'err')}
 
 /* تواصل مع المطور */
 const MSG_API=API.replace(/api$/,'messages');
 const cbox=document.createElement('div');cbox.id='contact';document.body.appendChild(cbox);
 function openContact(){cbox.innerHTML=`<form class="gbox"><h2 style="justify-content:center;margin:0">✉️ تواصل مع المطور</h2><small>للحصول على كود التفعيل أو لأي استفسار</small><input id="cf" placeholder="الاسم" maxlength="60" required><input id="cl" placeholder="اللقب" maxlength="60" required><input id="cp" type="tel" placeholder="رقم الهاتف" maxlength="30" dir="ltr" required><textarea id="cm" placeholder="اكتب رسالتك هنا" maxlength="1000" required></textarea><button class="p">إرسال</button><button type="button" data-c="close">إغلاق</button><p id="cs" role="status"></p></form>`;cbox.style.display='flex'}
 const closeContact=()=>{cbox.style.display='none';cbox.innerHTML=''};
-document.addEventListener('click',e=>{if(e.target.closest('[data-c="open"]'))openContact();else if(e.target.closest('[data-c="close"]'))closeContact()});
-cbox.addEventListener('submit',async e=>{e.preventDefault();const b=cbox.querySelector('button.p'),st=t=>{$('cs').textContent=t};
+document.addEventListener('click',e=>{if(e.target.closest('[data-c="open"]'))openContact();else if(e.target.closest('[data-c="close"]'))closeContact();else if(e.target.closest('[data-c="sync"]'))syncNow();else if(e.target.closest('[data-c="plans"]'))openPlans()});
+/* الخطط وطلب الترقية */
+const da=n=>Number(n).toLocaleString('fr-FR')+' دج';
+function openPlans(){if(!lic)return;const P=lic.plans;
+if(!P){sync(false,true)?.then(()=>{if(lic?.plans)openPlans()});return say('الخطط تحتاج إلى الإنترنت أول مرة')}
+const opt=(v,title,sub,on)=>`<label class="plan"><input type="radio" name="pl" value="${v}" ${on?'checked':''}><span><b>${title}</b><small>${sub}</small></span></label>`;
+const nums=[];for(let n=P.custom_min;n<=P.custom_max;n+=P.custom_step)nums.push(n);
+const scans=lic.s?opt('p1',`${P.p1_scans} فاتورة شهرياً`,`${da(P.p1_price)} في السنة`,true)+opt('p2',`${P.p2_scans} فاتورة شهرياً`,`${da(P.p2_price)} في السنة`)+opt('custom','عدد تختاره','')+`<select id="pn">${nums.map(n=>`<option value="${n}">${n} فاتورة شهرياً — ${da(Math.round(n*P.custom_per100/100))} في السنة</option>`).join('')}</select>`:'';
+const prod=lic.l<P.products_limit?opt('products',`إضافة المنتجات حتى ${P.products_limit}`,`${da(P.products_price)} (تُدفع مرة واحدة)`,!lic.s):'';
+const wait=(lic.pending||[]).map(r=>`<div class="alert-inline">⏳ طلب قيد المراجعة: ${r.kind==='scan'?r.amount+' فاتورة شهرياً':r.amount+' منتج'} — ${da(r.price)}</div>`).join('');
+cbox.innerHTML=`<form class="gbox" id="plf"><h2 style="justify-content:center;margin:0">⭐ الخطط والترقية</h2>
+<small>المنتجات: ${D.products.length} من ${lic.l} · تصوير الفواتير: ${lic.s?`${lic.left} متبقية من ${lic.sl} هذا الشهر`:'غير متاح'}${lic.until?` · اشتراكك حتى ${lic.until}`:''}<br>مجاناً دائماً: ${P.free_products} منتجاً و${P.free_scans} فواتير كل شهر</small>${wait}${scans}${prod}
+<input id="pp" type="tel" placeholder="رقم هاتفك (للتواصل معك)" maxlength="30" dir="ltr" value="${esc(lic.phone)}" required><input id="pm" placeholder="ملاحظة (اختياري)" maxlength="300">
+<button class="p">إرسال الطلب إلى المطور</button><button type="button" data-c="open">✉️ تواصل مع المطور</button><button type="button" data-c="close">إغلاق</button><p id="cs" role="status"></p></form>`;cbox.style.display='flex'}
+cbox.addEventListener('change',e=>{if(e.target.id==='pn'){const r=cbox.querySelector('[value="custom"]');if(r)r.checked=true}});
+cbox.addEventListener('submit',async e=>{if(e.target.id!=='plf')return;e.preventDefault();const me=lic,b=cbox.querySelector('button.p'),st=t=>{const x=$('cs');if(x)x.textContent=t};
+const plan=cbox.querySelector('[name="pl"]:checked')?.value;if(!plan)return st('اختر خطة');
+if($('pp').value.replace(/\D/g,'').length<8)return st('اكتب رقم هاتف صحيح');
+b.disabled=true;st('جارٍ الإرسال…');
+try{const r=await api({action:'upgrade',token:me.token,plan,scans:+($('pn')?.value||0),phone:$('pp').value,note:$('pm').value});if(lic!==me)return;setAccount(r.account);
+cbox.querySelector('form').innerHTML='<div class="glogo">✅</div><h2 style="justify-content:center">وصل طلبك إلى المطور</h2><p>سيتصل بك على رقم هاتفك لإتمام الدفع، وتُفعَّل الخطة بعد تأكيده.</p><button type="button" data-c="open">✉️ تواصل مع المطور</button><button type="button" class="p" data-c="close">حسناً</button>'}
+catch(x){b.disabled=false;st(errText(x))}});
+cbox.addEventListener('submit',async e=>{if(e.target.id==='plf')return;e.preventDefault();const b=cbox.querySelector('button.p'),st=t=>{$('cs').textContent=t};
 if($('cp').value.replace(/\D/g,'').length<8)return st('اكتب رقم هاتف صحيح');
 b.disabled=true;st('جارٍ الإرسال…');
 try{let r;try{r=await fetch(MSG_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'send',first:$('cf').value,last:$('cl').value,phone:$('cp').value,body:$('cm').value,shop:lic?lic.n:'',device:dev})})}catch{throw'لا يوجد اتصال بالإنترنت'}
@@ -2869,10 +2910,10 @@ function loginView(first){lic=null;scanned=null;const all=Object.values(rd('shop
 gate.innerHTML=`<div class="gbox"><div class="glogo">🏪</div><h1>${first?'تفعيل البرنامج':'تسجيل الدخول'}</h1>${first?`<small>أدخل كود التفعيل الذي أرسله لك المطور. الكود نفسه يعمل على هاتفك وحاسوبك.</small><input id="ga" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocomplete="off" autocapitalize="characters" style="text-align:center;letter-spacing:2px;font-weight:700"><input id="gp" type="password" placeholder="اختر كلمة مرور لهذا الجهاز (4 على الأقل)">`:`<select id="gu">${all.map(a=>`<option value="${esc(a.info.id)}">${esc(a.info.shop)}</option>`).join('')}</select><input id="gp" type="password" placeholder="كلمة المرور">`}<button class="p" data-g="${first?'act':'in'}">${first?'تفعيل':'دخول'}</button>${all.length?`<button data-g="${first?'back':'new'}">${first?'رجوع':'تفعيل بكود (أو نسيت كلمة المرور)'}</button>`:''}<button id="inst" data-g="install" ${installEvt?'':'hidden'}>📲 تثبيت التطبيق على هذا الجهاز</button><button data-c="open">✉️ تواصل مع المطور</button><p id="gm" role="status"></p></div>`;lock(true)}
 async function enter(id){const a=rd('shop-cloud',{})[id];
 lic={u:id,token:a.token};if(!accounts.some(x=>x.k===a.k)){accounts.push({id:uid(),name:a.info.shop,k:a.k});saveAccounts()}
-loadStore(a.k);setAccount(a.info);tab='home';cart=[];editSaleId=null;editPurchaseId=null;editOrderId=null;shownSaleId=null;shownPurchaseId=null;partyOpenId=null;statementTarget=null;
+loadStore(a.k);lastStatus=0;setAccount(a.info);tab='home';cart=[];editSaleId=null;editPurchaseId=null;editOrderId=null;shownSaleId=null;shownPurchaseId=null;partyOpenId=null;statementTarget=null;
 buyDraft={supplier:'',refNo:'',date:today(),paid:'',notes:'',lines:[]};
-gmsg('جارٍ مزامنة البيانات…');await sync();if(!lic)return;
-if(!D.shop){D.shop=lic.n;save()}lock(false);render()}
+if(lic.mode==='auto'){gmsg('جارٍ مزامنة البيانات…');await sync();if(!lic)return}
+if(!D.shop){D.shop=lic.n;save()}lock(false);needRender=false;render();if(lic.mode!=='auto')sync(false,true)}
 let busy=false;
 gate.addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b||busy)return;const g=b.dataset.g;
 if(g==='install'){installEvt?.prompt();return}
@@ -2896,9 +2937,10 @@ const opts=()=>D.products.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.qt
 VIEWS.returns=()=>`<div class="card"><h2>إرجاع سلعة إلى المخزون</h2><div class="g"><select id="rp">${opts()}</select><input id="rq" type="number" min="1" placeholder="الكمية"><input id="rn" placeholder="الزبون أو السبب"><button class="p" data-x="ret">↩️ إضافة للمخزون</button></div><small>يزيد المخزون فقط، ولا يغيّر الفواتير أو الديون.</small></div><div class="card"><h2>سجل المرتجعات</h2>${(D.returns||[]).slice().reverse().map(x=>`<div class="r"><div class="r-main"><b>${esc(x.name)}</b><br><small>${x.date} · ${esc(x.note)}</small></div><b>+${x.qty}</b></div>`).join('')||'<small>لا يوجد</small>'}</div>`;
 VIEWS.offers=()=>`<div class="card"><h2>تخفيض على منتج</h2><div class="g"><select id="op">${opts()}</select><input id="oc" type="number" min="1" max="90" placeholder="نسبة التخفيض %"><button class="p" data-x="off">تطبيق</button></div></div><div class="card"><h2>التخفيضات الحالية</h2>${D.products.filter(p=>p.old).map(p=>`<div class="r"><div class="r-main"><b>${esc(p.name)}</b><br><small><s>${p.old}</s> ← ${p.price}${p.price<p.cost?' · ⚠️ أقل من سعر الشراء':''}</small></div><button data-x="unoff" data-i="${p.id}">إلغاء</button></div>`).join('')||'<small>لا يوجد</small>'}</div>`;
 const scanCard=()=>{const head=`<div class="card"><h2>📷 إيداع المنتجات من فاتورة المورد</h2><small>المنتجات: ${D.products.length} من ${limit()}</small>`;
-if(!lic||!lic.s)return head+'<p>🔒 خاصية مدفوعة، تواصل مع المطور.</p></div>';
+const up='<button type="button" data-c="plans">⭐ الخطط والترقية</button>';
+if(!lic||!lic.s)return head+'<p>🔒 تصوير الفاتورة غير متاح في هذا الحساب.</p>'+up+'</div>';
 if(scanned)return head+scanned.map((x,i)=>`<div class="g"><input id="sn${i}" value="${esc(x.name)}"><input id="sq${i}" type="number" value="${+x.qty||0}" placeholder="الكمية"><input id="sc${i}" type="number" value="${+x.cost||0}" placeholder="الشراء"><input id="ss${i}" type="number" placeholder="سعر البيع"></div>`).join('<hr>')+'<div class="acts"><button class="p" data-x="sok">إضافة للمخزون</button><button data-x="sno">إلغاء</button></div></div>';
-return head+`<p><small>صوّر الفاتورة أو اختر صورة/PDF، فتُستخرج المنتجات دون كتابتها. المتبقي هذا الشهر: ${lic.left}</small></p><input id="sf" type="file" accept="image/*,application/pdf"></div>`};
+return head+`<p><small>صوّر الفاتورة أو اختر صورة/PDF، فتُستخرج المنتجات دون كتابتها. المتبقي هذا الشهر: ${lic.left} من ${lic.sl??lic.left}</small></p><input id="sf" type="file" accept="image/*,application/pdf"><div class="acts">${up}</div></div>`};
 const vp=VIEWS.products||viewProducts;VIEWS.products=()=>scanCard()+vp();
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
 /* تصغير الصورة قبل الإرسال لتسريع الرفع وتقليل التكلفة */
@@ -2908,10 +2950,10 @@ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g
 return{image:await b64(await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))),type:'image/jpeg'}}
 document.addEventListener('change',async e=>{if(e.target.id!=='sf'||!e.target.files[0]||!lic||!lic.s)return;const me=lic,f=e.target.files[0];e.target.value='';
 if(!navigator.onLine)return say('قراءة الفاتورة تحتاج إلى الإنترنت','err');say('جارٍ قراءة الفاتورة… قد تستغرق دقيقة');
-try{const j=await api({action:'scan',token:me.token,...await prepare(f)});if(lic!==me)return;if(!j.products?.length)throw{code:'unreadable'};scanned=j.products;render();say('راجع المنتجات قبل الإضافة','ok');sync()}
-catch(x){say(x.code?errText(x):'تعذر فتح الملف','err')}});
+try{const j=await api({action:'scan',token:me.token,...await prepare(f)});if(lic!==me)return;if(!j.products?.length)throw{code:'unreadable'};scanned=j.products;me.left=Math.max(0,me.left-1);render();say('راجع المنتجات قبل الإضافة','ok');sync(false,true)}
+catch(x){say(x.code?errText(x):'تعذر فتح الملف','err');if(x.code==='scan_quota')openPlans()}});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-a]');
-if(a){const x=a.dataset.a;if((x==='saveProd'&&!editProdId||x==='confirmQuickProd')&&full()){e.stopImmediatePropagation();return say(`وصلت إلى حد ${limit()} منتجاً. اطلب من المطور زيادته`,'err')}if(['createStore','switchStore','deleteStore'].includes(x)){e.stopImmediatePropagation();return say('غير متاح في هذا الحساب','err')}}
+if(a){const x=a.dataset.a;if((x==='saveProd'&&!editProdId||x==='confirmQuickProd')&&full()){e.stopImmediatePropagation();openPlans();return say(`وصلت إلى حد ${limit()} منتجاً`,'err')}if(['createStore','switchStore','deleteStore'].includes(x)){e.stopImmediatePropagation();return say('غير متاح في هذا الحساب','err')}}
 const b=e.target.closest&&e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
 if(x==='ret'){const p=D.products.find(y=>y.id===$('rp').value),q=+$('rq').value;if(!p||!(q>0))return say('اختر المنتج والكمية','err');p.qty+=q;(D.returns=D.returns||[]).push({id:uid(),name:p.name,qty:q,note:$('rn').value,date:today()});say('تمت الإضافة للمخزون','ok')}
 else if(x==='off'){const p=D.products.find(y=>y.id===$('op').value),c=+$('oc').value;if(!p||!(c>0&&c<=90))return say('اختر المنتج ونسبة بين 1 و90','err');p.old=p.old||p.price;p.price=Math.round(p.old*(100-c))/100}
@@ -2919,7 +2961,7 @@ else if(x==='unoff'){const p=D.products.find(y=>y.id===b.dataset.i);p.price=p.ol
 else if(x==='sno')scanned=null;
 else if(x==='sok'){const rows=scanned.map((_,i)=>({name:$('sn'+i).value.trim(),qty:+$('sq'+i).value||0,cost:+$('sc'+i).value||0,price:+$('ss'+i).value||0})).filter(r=>r.name);
 const find=r=>D.products.find(p=>p.name.toLowerCase()===r.name.toLowerCase()),fresh=rows.filter(r=>!find(r));
-if(fresh.some(r=>!r.price))return say('اكتب سعر البيع للمنتجات الجديدة','err');if(D.products.length+fresh.length>limit())return say(`الحد ${limit()} منتجاً`,'err');
+if(fresh.some(r=>!r.price))return say('اكتب سعر البيع للمنتجات الجديدة','err');if(D.products.length+fresh.length>limit())return openPlans(),say(`الحد ${limit()} منتجاً`,'err');
 rows.forEach(r=>{const p=find(r);if(p){p.qty+=r.qty;if(r.cost)p.cost=r.cost}else D.products.push({id:uid(),name:r.name,code:'',cat:'',unit:'',cost:r.cost,price:r.price,qty:r.qty,min:0})});scanned=null}
 save();render()},true);
 loginView();
