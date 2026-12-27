@@ -513,6 +513,8 @@ let D = DFLT();
 let onSaved = () => {};
 let syncState = '';
 let manualSync = false;
+/* نسخة متجر Play: يضبطها android/build.sh على true. لا أسعار ولا طلب دفع، وتفتح دون شاشة دخول */
+const PLAY = false;
 function loadAccounts() {
 try { accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]'); } catch { accounts = []; }
 if (!Array.isArray(accounts)) accounts = [];
@@ -2063,7 +2065,7 @@ ${k === 'buy' && D.orders.length ? `<span class="badge-sb" style="background:#d9
 <b>${esc(nm)}</b>
 <small>${D.products.length} منتج · ${D.sales.length} فاتورة</small>
 ${manualSync ? '<button type="button" data-c="sync">☁️ مزامنة الآن</button>' : ''}
-<button type="button" data-c="plans">⭐ الخطط والترقية</button>
+${PLAY ? '<button type="button" data-c="code">🔑 لدي كود تفعيل</button><a href="https://youneskarekare.github.io/tasyir/app/privacy-play.html" style="color:inherit">🔒 سياسة الخصوصية</a>' : '<button type="button" data-c="plans">⭐ الخطط والترقية</button>'}
 <button type="button" data-c="open">✉️ تواصل مع المطور</button>
 </div>
 `;
@@ -2793,6 +2795,7 @@ const API='https://uhzolxycozqteccnhydh.supabase.co/functions/v1/api';
 const ERR={bad_code:'كود التفعيل غير صحيح',disabled:'هذا الحساب موقوف، تواصل مع المطور',device_limit:'وصل هذا الكود إلى عدد الأجهزة المسموح. إضافة جهاز خاصية مدفوعة، تواصل مع المطور',unknown_device:'أُلغي تفعيل هذا الجهاز، أدخل كود التفعيل من جديد',product_limit:'تجاوزت حد المنتجات، لن تُحفظ البيانات في السحابة حتى ترقّي خطتك',scan_locked:'تصوير الفاتورة خاصية مدفوعة',no_api_key:'لم يربط المطور مفتاح API بعد',bad_api_key:'مفتاح API غير صالح، تواصل مع المطور',scan_quota:'انتهت عمليات التصوير لهذا الشهر',sync_locked:'المزامنة مقفلة لهذا الحساب',sync_manual:'المزامنة يدوية لهذا الحساب، اضغط زر المزامنة',bad_request:'تحقق من رقم الهاتف وعدد الفواتير',unreadable:'تعذرت قراءة الفاتورة، جرّب صورة أوضح',too_big:'الملف أو البيانات أكبر من الحد المسموح',offline:'لا يوجد اتصال بالإنترنت'};
 async function api(body){let res;try{res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw{code:'offline'}}
 const j=await res.json().catch(()=>({}));if(!res.ok)throw{code:j.error||'server_error'};return j}
+if(PLAY)Object.assign(ERR,{device_limit:'وصل هذا الكود إلى عدد الأجهزة المسموح',scan_locked:'تصوير الفاتورة غير متاح في هذا الحساب',product_limit:'تجاوزت حد المنتجات في هذا الحساب، فلن تُحفظ البيانات في السحابة'});
 const errText=e=>ERR[e.code]||('حدث خطأ: '+(e.code||'غير معروف'));
 const rd=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}},wr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -2867,12 +2870,12 @@ if(r==='ok')say('✅ تمت المزامنة','ok');else if(r)say(errText({code:
 /* تواصل مع المطور */
 const MSG_API=API.replace(/api$/,'messages');
 const cbox=document.createElement('div');cbox.id='contact';document.body.appendChild(cbox);
-function openContact(){cbox.innerHTML=`<form class="gbox"><h2 style="justify-content:center;margin:0">✉️ تواصل مع المطور</h2><small>للحصول على كود التفعيل أو لأي استفسار</small><input id="cf" placeholder="الاسم" maxlength="60" required><input id="cl" placeholder="اللقب" maxlength="60" required><input id="cp" type="tel" placeholder="رقم الهاتف" maxlength="30" dir="ltr" required><textarea id="cm" placeholder="اكتب رسالتك هنا" maxlength="1000" required></textarea><button class="p">إرسال</button><button type="button" data-c="close">إغلاق</button><p id="cs" role="status"></p></form>`;cbox.style.display='flex'}
+function openContact(){cbox.innerHTML=`<form class="gbox"><h2 style="justify-content:center;margin:0">✉️ تواصل مع المطور</h2><small>${PLAY?'لأي استفسار أو مساعدة':'للحصول على كود التفعيل أو لأي استفسار'}</small><input id="cf" placeholder="الاسم" maxlength="60" required><input id="cl" placeholder="اللقب" maxlength="60" required><input id="cp" type="tel" placeholder="رقم الهاتف" maxlength="30" dir="ltr" required><textarea id="cm" placeholder="اكتب رسالتك هنا" maxlength="1000" required></textarea><button class="p">إرسال</button><button type="button" data-c="close">إغلاق</button><p id="cs" role="status"></p></form>`;cbox.style.display='flex'}
 const closeContact=()=>{cbox.style.display='none';cbox.innerHTML=''};
 document.addEventListener('click',e=>{if(e.target.closest('[data-c="open"]'))openContact();else if(e.target.closest('[data-c="close"]'))closeContact();else if(e.target.closest('[data-c="sync"]'))syncNow();else if(e.target.closest('[data-c="plans"]'))openPlans()});
 /* الخطط وطلب الترقية */
 const da=n=>Number(n).toLocaleString('fr-FR')+' دج';
-function openPlans(){if(!lic)return;const P=lic.plans;
+function openPlans(){if(PLAY||!lic)return;const P=lic.plans;
 if(!P){sync(false,true)?.then(()=>{if(lic?.plans)openPlans()});return say('الخطط تحتاج إلى الإنترنت أول مرة')}
 const opt=(v,title,sub,on)=>`<label class="plan"><input type="radio" name="pl" value="${v}" ${on?'checked':''}><span><b>${title}</b><small>${sub}</small></span></label>`;
 const nums=[];for(let n=P.custom_min;n<=P.custom_max;n+=P.custom_step)nums.push(n);
@@ -2902,12 +2905,12 @@ catch(x){b.disabled=false;st(typeof x==='string'?x:'تعذر الإرسال')}})
 /* شاشة الدخول */
 const gate=document.createElement('div');gate.id='gate';document.body.appendChild(gate);
 const out=document.createElement('button');out.id='gout';out.textContent='🚪 خروج';document.body.appendChild(out);
-const lock=on=>{['sb','hd','v','modalRoot'].forEach(i=>{const e=$(i);if(e)e.inert=on});gate.style.display=on?'flex':'none';out.style.display=on?'none':'block'};
+const lock=on=>{['sb','hd','v','modalRoot'].forEach(i=>{const e=$(i);if(e)e.inert=on});gate.style.display=on?'flex':'none';out.style.display=on||PLAY?'none':'block'};
 const gmsg=t=>{$('gm').textContent=t};
 let installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('inst');if(b)b.hidden=false});
 function loginView(first){lic=null;scanned=null;const all=Object.values(rd('shop-cloud',{})).filter(a=>!a.off);first=first||!all.length;
-gate.innerHTML=`<div class="gbox"><div class="glogo">🏪</div><h1>${first?'تفعيل البرنامج':'تسجيل الدخول'}</h1>${first?`<small>أدخل كود التفعيل الذي أرسله لك المطور. الكود نفسه يعمل على هاتفك وحاسوبك.</small><input id="ga" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocomplete="off" autocapitalize="characters" style="text-align:center;letter-spacing:2px;font-weight:700"><input id="gp" type="password" placeholder="اختر كلمة مرور لهذا الجهاز (4 على الأقل)">`:`<select id="gu">${all.map(a=>`<option value="${esc(a.info.id)}">${esc(a.info.shop)}</option>`).join('')}</select><input id="gp" type="password" placeholder="كلمة المرور">`}<button class="p" data-g="${first?'act':'in'}">${first?'تفعيل':'دخول'}</button>${all.length?`<button data-g="${first?'back':'new'}">${first?'رجوع':'تفعيل بكود (أو نسيت كلمة المرور)'}</button>`:''}<button id="inst" data-g="install" ${installEvt?'':'hidden'}>📲 تثبيت التطبيق على هذا الجهاز</button><button data-c="open">✉️ تواصل مع المطور</button><p id="gm" role="status"></p></div>`;lock(true)}
+gate.innerHTML=`<div class="gbox"><div class="glogo">🏪</div><h1>${first?'تفعيل البرنامج':'تسجيل الدخول'}</h1>${first?`<small>أدخل كود التفعيل الذي أرسله لك المطور. الكود نفسه يعمل على هاتفك وحاسوبك.</small><input id="ga" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocomplete="off" autocapitalize="characters" style="text-align:center;letter-spacing:2px;font-weight:700">${PLAY?'<input id="gp" type="hidden">':'<input id="gp" type="password" placeholder="اختر كلمة مرور لهذا الجهاز (4 على الأقل)">'}`:`<select id="gu">${all.map(a=>`<option value="${esc(a.info.id)}">${esc(a.info.shop)}</option>`).join('')}</select><input id="gp" type="password" placeholder="كلمة المرور">`}<button class="p" data-g="${first?'act':'in'}">${first?'تفعيل':'دخول'}</button>${PLAY?'<button data-g="skip">رجوع</button>':all.length?`<button data-g="${first?'back':'new'}">${first?'رجوع':'تفعيل بكود (أو نسيت كلمة المرور)'}</button>`:''}<button id="inst" data-g="install" ${installEvt&&!PLAY?'':'hidden'}>📲 تثبيت التطبيق على هذا الجهاز</button><button data-c="open">✉️ تواصل مع المطور</button><p id="gm" role="status"></p></div>`;lock(true)}
 async function enter(id){const a=rd('shop-cloud',{})[id];
 lic={u:id,token:a.token};if(!accounts.some(x=>x.k===a.k)){accounts.push({id:uid(),name:a.info.shop,k:a.k});saveAccounts()}
 loadStore(a.k);lastStatus=0;setAccount(a.info);tab='home';cart=[];editSaleId=null;editPurchaseId=null;editOrderId=null;shownSaleId=null;shownPurchaseId=null;partyOpenId=null;statementTarget=null;
@@ -2917,10 +2920,11 @@ if(!D.shop){D.shop=lic.n;save()}lock(false);needRender=false;render();if(lic.mod
 let busy=false;
 gate.addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b||busy)return;const g=b.dataset.g;
 if(g==='install'){installEvt?.prompt();return}
+if(g==='skip')return start();
 if(g==='new')return loginView(true);if(g==='back')return loginView();
 const pass=$('gp').value;busy=true;
 try{
-if(g==='act'){if(pass.length<4)return gmsg('كلمة المرور 4 على الأقل');gmsg('جارٍ التفعيل…');
+if(g==='act'){if(!PLAY&&pass.length<4)return gmsg('كلمة المرور 4 على الأقل');gmsg('جارٍ التفعيل…');
 const r=await api({action:'activate',code:$('ga').value,device:dev,label:devLabel()}),id=r.account.id,old=rd('shop-cloud',{})[id];
 const k=old?old.k:(!Object.keys(rd('shop-cloud',{})).length?'shop-v1':'shop-u-'+id);
 saveLic(id,{token:r.token,info:r.account,k,ph:await hash(id+'|'+pass),off:''});return await enter(id)}
@@ -2928,6 +2932,9 @@ const id=$('gu').value,a=rd('shop-cloud',{})[id];if(!a||a.ph!==await hash(id+'|'
 }catch(x){gmsg(x.code?errText(x):'حدث خطأ: '+x.message)}finally{busy=false}});
 gate.addEventListener('keydown',e=>{if(e.key==='Enter')gate.querySelector('[data-g="act"],[data-g="in"]')?.click()});
 out.onclick=()=>{closeModal();sync();loginView()};
+/* نسخة المتجر: ندخل مباشرة إلى آخر حساب مفعّل، وإلا إلى بيانات الجهاز دون حساب */
+function start(){if(!PLAY)return loginView();const a=Object.values(rd('shop-cloud',{})).find(x=>!x.off);if(a)return enter(a.info.id);lic=null;lock(false);render()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-c="code"]'))loginView(true)});
 const limit=()=>lic?lic.l:20;
 const full=()=>D.products.length>=limit();
 NAV[0][1].push(['returns','↩️','المرتجعات']);
@@ -2937,7 +2944,8 @@ const opts=()=>D.products.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.qt
 VIEWS.returns=()=>`<div class="card"><h2>إرجاع سلعة إلى المخزون</h2><div class="g"><select id="rp">${opts()}</select><input id="rq" type="number" min="1" placeholder="الكمية"><input id="rn" placeholder="الزبون أو السبب"><button class="p" data-x="ret">↩️ إضافة للمخزون</button></div><small>يزيد المخزون فقط، ولا يغيّر الفواتير أو الديون.</small></div><div class="card"><h2>سجل المرتجعات</h2>${(D.returns||[]).slice().reverse().map(x=>`<div class="r"><div class="r-main"><b>${esc(x.name)}</b><br><small>${x.date} · ${esc(x.note)}</small></div><b>+${x.qty}</b></div>`).join('')||'<small>لا يوجد</small>'}</div>`;
 VIEWS.offers=()=>`<div class="card"><h2>تخفيض على منتج</h2><div class="g"><select id="op">${opts()}</select><input id="oc" type="number" min="1" max="90" placeholder="نسبة التخفيض %"><button class="p" data-x="off">تطبيق</button></div></div><div class="card"><h2>التخفيضات الحالية</h2>${D.products.filter(p=>p.old).map(p=>`<div class="r"><div class="r-main"><b>${esc(p.name)}</b><br><small><s>${p.old}</s> ← ${p.price}${p.price<p.cost?' · ⚠️ أقل من سعر الشراء':''}</small></div><button data-x="unoff" data-i="${p.id}">إلغاء</button></div>`).join('')||'<small>لا يوجد</small>'}</div>`;
 const scanCard=()=>{const head=`<div class="card"><h2>📷 إيداع المنتجات من فاتورة المورد</h2><small>المنتجات: ${D.products.length} من ${limit()}</small>`;
-const up='<button type="button" data-c="plans">⭐ الخطط والترقية</button>';
+const up=PLAY?'':'<button type="button" data-c="plans">⭐ الخطط والترقية</button>';
+if(PLAY&&!lic?.s)return '';
 if(!lic||!lic.s)return head+'<p>🔒 تصوير الفاتورة غير متاح في هذا الحساب.</p>'+up+'</div>';
 if(scanned)return head+scanned.map((x,i)=>`<div class="g"><input id="sn${i}" value="${esc(x.name)}"><input id="sq${i}" type="number" value="${+x.qty||0}" placeholder="الكمية"><input id="sc${i}" type="number" value="${+x.cost||0}" placeholder="الشراء"><input id="ss${i}" type="number" placeholder="سعر البيع"></div>`).join('<hr>')+'<div class="acts"><button class="p" data-x="sok">إضافة للمخزون</button><button data-x="sno">إلغاء</button></div></div>';
 return head+`<p><small>صوّر الفاتورة أو اختر صورة/PDF، فتُستخرج المنتجات دون كتابتها. المتبقي هذا الشهر: ${lic.left} من ${lic.sl??lic.left}</small></p><input id="sf" type="file" accept="image/*,application/pdf"><div class="acts">${up}</div></div>`};
@@ -2964,7 +2972,7 @@ const find=r=>D.products.find(p=>p.name.toLowerCase()===r.name.toLowerCase()),fr
 if(fresh.some(r=>!r.price))return say('اكتب سعر البيع للمنتجات الجديدة','err');if(D.products.length+fresh.length>limit())return openPlans(),say(`الحد ${limit()} منتجاً`,'err');
 rows.forEach(r=>{const p=find(r);if(p){p.qty+=r.qty;if(r.cost)p.cost=r.cost}else D.products.push({id:uid(),name:r.name,code:'',cat:'',unit:'',cost:r.cost,price:r.price,qty:r.qty,min:0})});scanned=null}
 save();render()},true);
-loginView();
+start();
 if(!window.Android&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 })();
 </script>
