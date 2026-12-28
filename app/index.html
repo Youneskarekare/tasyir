@@ -432,6 +432,15 @@ body.pos #gout,body.pos .ph h1,body.pos .ph p,body.pos .ph [data-a="tab"]{displa
 body.pos .ph{margin:0}
 .pos-cart>h2,.pos-cart>.cart-lines{display:none}.pos-cart>.total-bar{display:none}
 }
+.sb-out{display:none!important}
+@media(max-width:860px){#gout{display:none!important}.sb-out{display:block!important}}
+@media(max-width:640px){
+.r{flex-wrap:wrap}.r-main{flex:1 1 55%}.r-act{flex:1 0 auto;max-width:100%}
+.r-act input:not(.prod-qty-in){flex:1 1 90px;width:auto!important;min-width:0;min-height:40px}
+.meta .tag{white-space:nowrap}
+}
+input[type=file]{max-width:100%}
+@media(max-width:860px){.cg,.g2,.g3{grid-template-columns:minmax(0,1fr)}.cg>*,.g2>*,.g3>*{min-width:0}#v .card{max-width:100%}}
 /* V2CSS-END */
 </style>
 </head>
@@ -3127,7 +3136,7 @@ addEventListener('click', e => {
   document.body.appendChild(s); setTimeout(() => s.remove(), 500);
 }, true);
 /* ===== الإصدار 2.0 ===== */
-const APP_VERSION = 8, APP_NAME = '2.2';
+const APP_VERSION = 11, APP_NAME = '2.3';
 const SUPPORT = window.__SUPPORT || null;
 const nowStr = ts => { const d = new Date(ts); return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB'); };
 const idTime = id => { const t = parseInt(String(id).slice(0, 8), 36); return t > 1.6e12 && t < 4e12 ? t : 0; };
@@ -3661,6 +3670,7 @@ render = function () {
   if (hd) hd.insertAdjacentHTML('beforeend', uiButtons());
   const foot = $('sb').querySelector('.sb-foot');
   if (foot && !SUPPORT) foot.insertAdjacentHTML('afterbegin', `<button type="button" data-a="pair">📱 ربط الهاتف بـ QR</button>`);
+  if (foot && !SUPPORT && !PLAY) foot.insertAdjacentHTML('beforeend', '<button type="button" class="sb-out" data-a="logout">🚪 خروج</button>');
   if (foot) foot.insertAdjacentHTML('beforeend', `<div class="acts">${uiButtons()}</div><small>الإصدار ${APP_NAME}</small>`);
   if (tab === 'products') {
     const s = $('prodSearch'); if (s) s.insertAdjacentHTML('afterend', btn('📷 مسح باركود', 'scanPage', 'products', 'sm'));
@@ -3699,6 +3709,7 @@ function onV2(a, i, b, e) {
       r.qty = round3(r.qty + q); p.qty = round3(p.qty - q); why = 'تحويل إلى الاحتياطي';
       closeModal(); save(); render(); say('تم التحويل إلى الاحتياطي', 'ok'); break;
     }
+    case 'logout': $('sb').classList.remove('open'); out.click(); break;
     case 'payMore': $('v').querySelector('.pos-cart')?.scrollIntoView({ behavior: 'smooth' }); break;
     case 'rsvNew': rsvForm = true; rsvEdit = null; pending = { img: '', name: '', id: null, form: '' }; render(); break;
     case 'rsvClose': rsvForm = false; rsvEdit = null; render(); break;
