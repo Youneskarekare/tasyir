@@ -461,6 +461,22 @@ body.pos .pos-grid>.card{padding:10px}
 #sellRes .prod-qty-in{width:40px!important;min-height:36px;padding:4px 2px}
 #sellRes .r-act button{font-size:0;width:36px;height:36px;padding:0}#sellRes .r-act button::before{content:"+";font-size:22px;font-weight:800}
 }
+.s-f{display:contents}.s-f>span,.s-short,.s-del{display:none}
+@media(max-width:860px){
+.g.srow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:8px;margin-top:8px}
+.s-hr{display:none}
+.srow .s-n{order:1;flex:1 1 calc(100% - 104px);width:auto;font-weight:800;font-size:14px;min-width:0;padding:6px 8px;min-height:36px}
+.srow .s-t{order:2;white-space:nowrap}
+.srow .s-long{display:none}.srow .s-short{display:inline}
+.srow .s-del{order:3;display:inline-flex;justify-content:center;width:30px;height:30px;padding:0;margin-inline-start:auto}
+.srow::after{content:"";order:4;width:100%;margin-top:-6px}
+.srow .s-f{order:5;flex:1 1 0;display:flex;align-items:center;gap:3px;min-width:0;margin:0}
+.srow .s-f>span{display:inline;font-size:10px;font-weight:700;opacity:.6;white-space:nowrap}
+.srow .s-f input{flex:1;width:0;min-width:0;min-height:34px;padding:4px 2px;text-align:center;font-weight:700;font-size:13.5px;-moz-appearance:textfield}
+.srow .s-f input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.srow.new .s-p input:placeholder-shown{border-color:#f59e0b;background:rgba(245,158,11,.09)}
+.s-acts{position:sticky;bottom:0;background:var(--card,#fff);padding:10px 0;margin:8px 0 0;border-top:1px solid var(--ln);z-index:5}.s-acts .p{flex:1}
+}
 /* V2CSS-END */
 </style>
 </head>
@@ -3066,11 +3082,13 @@ const scanCard=()=>{const head=`<div class="card"><h2>📷 إيداع المنت
 const up=PLAY?'':'<button type="button" data-c="plans">⭐ الخطط والترقية</button>';
 if(PLAY&&!lic?.s)return '';
 if(!lic||!lic.s)return head+'<p>🔒 تصوير الفاتورة غير متاح في هذا الحساب.</p>'+up+'</div>';
-if(scanned)return head+scanned.map((x,i)=>`<div class="g"><input id="sn${i}" value="${esc(x.name)}"><input id="sq${i}" type="number" value="${+x.qty||0}" placeholder="الكمية"><input id="sc${i}" type="number" value="${+x.cost||0}" placeholder="الشراء"><input id="ss${i}" type="number" placeholder="سعر البيع" value="${findSame(D.products,x)?.price||''}">${findSame(D.products,x)?'<span class="tag ac">موجود: تُضاف الكمية إليه</span>':'<span class="tag ok">منتج جديد</span>'}</div>`).join('<hr>')+'<div class="acts"><button class="p" data-x="sok">إضافة للمخزون</button><button data-x="sno">إلغاء</button></div></div>';
+if(scanned)return head+scanned.map((x,i)=>{if(x.del)return '';const old=findSame(D.products,x);return `<div class="g srow ${old?'':'new'}" data-row="${i}"><input id="sn${i}" class="s-n" data-k="name" value="${esc(x.name)}"><label class="s-f"><span>الكمية</span><input id="sq${i}" data-k="qty" type="number" value="${+x.qty||''}" placeholder="الكمية"></label><label class="s-f"><span>الشراء</span><input id="sc${i}" data-k="cost" type="number" value="${+x.cost||''}" placeholder="الشراء"></label><label class="s-f s-p"><span>البيع</span><input id="ss${i}" data-k="sale" type="number" placeholder="سعر البيع" value="${x.sale??old?.price??''}"></label><span class="tag s-t ${old?'ac':'ok'}">${old?'<span class="s-long">موجود: تُضاف الكمية إليه</span><span class="s-short">موجود</span>':'<span class="s-long">منتج جديد</span><span class="s-short">جديد</span>'}</span><button type="button" class="xs danger s-del" data-x="sdel" aria-label="حذف">✕</button></div>`}).filter(Boolean).join('<hr class="s-hr">')+'<div class="acts s-acts"><button class="p" data-x="sok">إضافة للمخزون</button><button data-x="sno">إلغاء</button></div></div>';
 return head+`<p><small>صوّر الفاتورة أو اختر صورة/PDF، فتُستخرج المنتجات دون كتابتها. المتبقي هذا الشهر: ${lic.left} من ${lic.sl??lic.left}</small></p><input id="sf" type="file" accept="image/*,application/pdf"><div class="acts">${up}</div></div>`};
 const vp=VIEWS.products||viewProducts;VIEWS.products=()=>scanCard()+vp();
 const mergeRows=list=>{const m=new Map();for(const x of list){const k=normName(x.name),o=m.get(k);if(!o)m.set(k,{...x});else{o.qty=round3((+o.qty||0)+(+x.qty||0));o.cost=+x.cost||o.cost;o.price=+x.price||o.price}}return[...m.values()]};
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+/* نحفظ تعديلات مراجعة الفاتورة حتى لا تضيع إن أعيد رسم الصفحة */
+document.addEventListener('input',e=>{const r=e.target.closest&&e.target.closest('.srow');if(r&&scanned&&e.target.dataset.k)scanned[r.dataset.row][e.target.dataset.k]=e.target.value});
 /* تصغير الصورة قبل الإرسال لتسريع الرفع وتقليل التكلفة */
 async function prepare(f){if(f.type==='application/pdf')return{image:await b64(f),type:f.type};
 const img=await createImageBitmap(f),s=Math.min(1,2000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
@@ -3087,8 +3105,9 @@ const b=e.target.closest&&e.target.closest('[data-x]');if(!b)return;const x=b.da
 if(x==='ret'){const p=D.products.find(y=>y.id===$('rp').value),q=+$('rq').value;if(!p||!(q>0))return say('اختر المنتج والكمية','err');p.qty+=q;(D.returns=D.returns||[]).push({id:uid(),name:p.name,qty:q,note:$('rn').value,date:today()});say('تمت الإضافة للمخزون','ok')}
 else if(x==='off'){const p=D.products.find(y=>y.id===$('op').value),c=+$('oc').value;if(!p||!(c>0&&c<=90))return say('اختر المنتج ونسبة بين 1 و90','err');p.old=p.old||p.price;p.price=Math.round(p.old*(100-c))/100}
 else if(x==='unoff'){const p=D.products.find(y=>y.id===b.dataset.i);p.price=p.old;delete p.old}
+else if(x==='sdel'){scanned[b.closest('.srow').dataset.row].del=true;if(scanned.every(r=>r.del))scanned=null;render();return}
 else if(x==='sno')scanned=null;
-else if(x==='sok'){const rows=scanned.map((_,i)=>({name:$('sn'+i).value.trim(),qty:+$('sq'+i).value||0,cost:+$('sc'+i).value||0,price:+$('ss'+i).value||0})).filter(r=>r.name);
+else if(x==='sok'){const rows=scanned.map((x,i)=>x.del?{name:''}:({name:$('sn'+i).value.trim(),qty:+$('sq'+i).value||0,cost:+$('sc'+i).value||0,price:+$('ss'+i).value||0})).filter(r=>r.name);
 const find=r=>findSame(D.products,r),merged=mergeRows(rows),fresh=merged.filter(r=>!find(r));
 if(fresh.some(r=>!r.price))return say('اكتب سعر البيع للمنتجات الجديدة','err');if(D.products.length+fresh.length>limit())return openPlans(),say(`الحد ${limit()} منتجاً`,'err');
 merged.forEach(r=>{const p=find(r);if(p){p.qty=round3(p.qty+r.qty);if(r.cost)p.cost=r.cost}else D.products.push({id:uid(),name:r.name,code:'',cat:'',unit:'',cost:r.cost,price:r.price,qty:r.qty,min:0})});scanned=null}
@@ -3161,7 +3180,7 @@ addEventListener('click', e => {
   document.body.appendChild(s); setTimeout(() => s.remove(), 500);
 }, true);
 /* ===== الإصدار 2.0 ===== */
-const APP_VERSION = 12, APP_NAME = '2.4';
+const APP_VERSION = 13, APP_NAME = '2.5';
 const SUPPORT = window.__SUPPORT || null;
 const nowStr = ts => { const d = new Date(ts); return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB'); };
 const idTime = id => { const t = parseInt(String(id).slice(0, 8), 36); return t > 1.6e12 && t < 4e12 ? t : 0; };
