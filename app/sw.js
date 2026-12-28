@@ -1,5 +1,5 @@
 // الشبكة أولاً ثم النسخة المخزنة، حتى يعمل التطبيق بدون إنترنت
-const C='app-v1',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='app-v2',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','zxing.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;

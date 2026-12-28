@@ -361,6 +361,62 @@ main{margin:0!important;padding:0!important;max-width:none!important}
 #contact{position:fixed;inset:0;z-index:210;display:none;overflow:auto;padding:16px;background:rgba(2,10,23,.75)}#contact textarea{min-height:110px}@media print{#contact{display:none!important}}
 #gout{position:fixed;bottom:12px;left:12px;z-index:60;display:none}@media print{#gate,#gout{display:none!important}}
 .plan{display:flex;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:right}.gbox .plan input{width:18px;height:18px;min-height:0;flex:none;margin:0}.plan span{display:flex;flex-direction:column}#contact .gbox{max-height:92vh;overflow:auto}
+/* V2CSS-BEGIN */
+/* v2 */
+.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--ln);background:var(--surface-2);display:inline-grid;place-items:center;vertical-align:middle;margin-inline-end:8px;font-size:20px;cursor:zoom-in}
+.thumb.none{cursor:default;opacity:.55}.thumb.big{width:76px;height:76px}
+.zoom{max-width:100%;max-height:70vh;border-radius:12px;display:block;margin:0 auto 12px}
+.filebtn{cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln-2);border-radius:10px;padding:8px 12px;font-weight:600;background:var(--surface)}
+.r.item{flex-wrap:wrap}.r.item .r-main{min-width:60%}.sb-foot .acts button{width:auto!important}.rsel{width:20px;height:20px;flex:none}
+.hic{font-size:18px;width:26px;text-align:center;flex:none}.hval{text-align:end;display:flex;flex-direction:column}.day{margin:14px 0 4px;color:var(--mu)}
+.sum-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;background:var(--ac-soft);border-radius:10px;margin-bottom:8px}
+#chatBox{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.bub{max-width:82%;padding:8px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--ln);align-self:flex-end}
+.bub.me{align-self:flex-start;background:var(--ac-soft)}.bub p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#chatForm input{flex:1;min-width:160px}
+.strip.upd{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.qr{width:100%;max-width:300px;image-rendering:pixelated;border-radius:12px}
+#scan{position:fixed;inset:0;z-index:300;background:#000d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center}
+.scanbox{position:relative;width:min(92vw,440px);aspect-ratio:3/4;max-height:64vh;border-radius:18px;overflow:hidden;background:#111}
+.scanbox video{width:100%;height:100%;object-fit:cover}
+.scanbox i{position:absolute;inset-inline:8%;top:50%;height:2px;background:#22c55e;box-shadow:0 0 12px #22c55e;animation:sweep 1.8s ease-in-out infinite alternate}
+#scan .filebtn{color:var(--tx)}
+@keyframes sweep{from{transform:translateY(-110px)}to{transform:translateY(110px)}}
+#supbar{position:fixed;bottom:0;left:0;right:0;z-index:70;background:#7c2d12;color:#fff;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px}
+body:has(#supbar) main{padding-bottom:110px}
+header .hin .icon-btn{flex:none}
+@media(max-width:520px){header .hin [data-a="theme"],header .hin [data-a="lang"]{display:none}header .hin{gap:6px}header .hin [data-a="tab"][data-i="sell"],header .hin [data-c="sync"]{font-size:11.5px;padding:6px 7px}}
+/* الوضع الليلي */
+[data-theme=dark]{color-scheme:dark;--bg:#0b1120;--surface:#131c2e;--surface-2:#1a2438;--tx:#e5e9f2;--tx-2:#c3cbda;--mu:#8e9ab0;--ln:#26324a;--ln-2:#36445f;--ac:#3b82f6;--ac-h:#2563eb;--ac-soft:#172a4d;--ok-soft:#0d3326;--ok:#34d399;--warn-soft:#3a2a0b;--warn:#fbbf24;--bad-soft:#3b1620;--bad:#f87171}
+[data-theme=dark] header{background:rgba(15,23,42,.92)}
+[data-theme=dark] .gbox,[data-theme=dark] .pbody,[data-theme=dark] .bell-panel{background:var(--surface);color:var(--tx)}
+[data-theme=dark] .seg,[data-theme=dark] .pg,[data-theme=dark] .tag:not(.ok):not(.bad):not(.warn):not(.ac){background:var(--surface-2)}
+[data-theme=dark] .ok:not(.tag):not(.st),[data-theme=dark] button.p{color:#fff}
+[data-theme=dark] button.ok{background:#047857;border-color:#047857}
+[data-theme=dark] .danger,[data-theme=dark] .strip,[data-theme=dark] .alert-inline{border-color:var(--ln-2)}
+[data-theme=dark] .paper{color:#111827;--tx:#111827;--tx-2:#334155;--mu:#64748b;--ln:#e2e8f0;--ln-2:#cbd5e1;--surface:#fff;--surface-2:#f8fafc;--ac-soft:#eff6ff}
+[data-theme=dark] .paper input,[data-theme=dark] .paper select,[data-theme=dark] .paper button:not(.p){background:#fff;color:#111827}
+/* اللغات اللاتينية: من اليسار إلى اليمين */
+[dir=ltr] #sb{right:auto;left:0}[dir=ltr] header,[dir=ltr] main{margin-right:0;margin-left:256px}[dir=ltr] #sb button.on{box-shadow:inset 3px 0 0 #60a5fa}
+[dir=ltr] .plan{text-align:left}
+@media(max-width:860px){[dir=ltr] #sb{transform:translateX(-100%)}[dir=ltr] #sb.open{transform:none}[dir=ltr] header,[dir=ltr] main{margin-left:0}}
+@media print{#scan,#supbar,.spark{display:none!important}[dir=ltr] main{margin:0!important}}
+/* تأثيرات */
+.shiny{background:linear-gradient(110deg,#fff 40%,#93c5fd 50%,#fff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.split{display:inline-block;animation:splitIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes splitIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+.rise{animation:rise .45s ease backwards}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.st,.card:not(.flush){background-image:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px),rgba(59,130,246,.11),transparent 70%)}
+.st.dk{background-image:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.16),transparent 70%),linear-gradient(135deg,#0f172a,#1e3a5f)}
+#gate{background:radial-gradient(60% 50% at 20% 20%,rgba(56,189,248,.35),transparent),radial-gradient(50% 45% at 80% 30%,rgba(99,102,241,.4),transparent),radial-gradient(60% 50% at 60% 85%,rgba(16,185,129,.25),transparent),#061e3e;background-size:160% 160%;animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{from{background-position:0% 0%}to{background-position:100% 100%}}
+.gbox{animation:rise .5s ease backwards}
+.spark{position:fixed;z-index:400;pointer-events:none}
+.spark i{position:absolute;width:2px;height:9px;border-radius:2px;background:#60a5fa;transform:rotate(var(--a)) translateY(-6px);animation:spark .45s ease-out forwards}
+@keyframes spark{to{transform:rotate(var(--a)) translateY(-24px) scaleY(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* V2CSS-END */
 </style>
 </head>
 <body>
@@ -372,6 +428,8 @@ main{margin:0!important;padding:0!important;max-width:none!important}
 <div id="v"></div>
 </main>
 <div id="modalRoot"></div>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('shop-theme')||''}catch{}</script>
+<script src="zxing.js"></script>
 <script>
 (() => {
 'use strict';
@@ -987,7 +1045,7 @@ return `<tr>
 <b class="nm"><bdi>${esc(p.name)}</bdi></b>
 <div class="meta">
 ${p.code ? `<span class="tag">باركود: <bdi>${esc(p.code)}</bdi></span>` : ''}
-${sup ? `<span class="tag">مورد: ${esc(sup.name)}</span>` : ''}
+${sup ? `<span class="tag">مورد: <bdi>${esc(sup.name)}</bdi></span>` : ''}
 </div>
 </td>
 <td>${p.cat ? `<span class="tag ac">${esc(p.cat)}</span>` : '<small>—</small>'}</td>
@@ -1176,7 +1234,7 @@ ${btn('✕','cartRm',idx,'xs danger')}
 <small>${cart.length} أصناف</small>
 </div>
 <div class="fld" style="margin-bottom:8px">
-<span>الزبون</span>
+<span>المشتري (الزبون)</span>
 ${selClient ? `<div class="r" style="background:var(--ac-soft);border-radius:10px;padding:8px 10px;border:0">
 <div><b>👤 ${esc(selClient.name)}</b> <small>· دين حالي: ${moneyPlain(curClientDebt)}${selClient.limit > 0 ? ` / سقف: ${moneyPlain(selClient.limit)}` : ''}</small></div>
 ${btn('✕','pickSellClient','','xs')}
@@ -1186,9 +1244,9 @@ ${btn('✕','pickSellClient','','xs')}
 <label class="fld">التاريخ<input id="sellDate" type="date" value="${esc(sellDraft.date)}"></label>
 <label class="fld">تخفيض (مبلغ)<input id="sellDisc" type="number" step="any" min="0" value="${esc(sellDraft.discount)}" placeholder="0"></label>
 <label class="fld">${editSaleId ? 'إجمالي المدفوع' : 'المدفوع (فارغ = الكل)'}<input id="sellPaid" type="number" step="any" min="0" value="${esc(sellDraft.paid)}" placeholder="${total}"></label>
-${D.sellers.length ? `<label class="fld">البائع<select id="sellSeller"><option value="">اختر البائع</option>${D.sellers.map(s => `<option ${D.seller === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>` : `<label class="fld">ملاحظة<input id="sellNotes" value="${esc(sellDraft.notes)}" placeholder="اختياري"></label>`}
+<label class="fld">البائع<input id="sellSeller" list="sellerList" value="${esc(D.seller)}" placeholder="اسم البائع"><datalist id="sellerList">${D.sellers.map(s => `<option value="${esc(s)}">`).join('')}</datalist></label>
 </div>
-${D.sellers.length ? `<label class="fld" style="margin-bottom:8px">ملاحظة<input id="sellNotes" value="${esc(sellDraft.notes)}" placeholder="اختياري"></label>` : ''}
+<label class="fld" style="margin-bottom:8px">ملاحظة<input id="sellNotes" value="${esc(sellDraft.notes)}" placeholder="اختياري"></label>
 <div id="sellRemBox">${remDebt > 0 ? `<div class="alert-inline">يبقى ديناً (كريدي): <b>${money(remDebt)}</b></div>` : ''}
 ${exceedsLimit ? `<div class="alert-inline bad">⚠️ هذا الدين يتجاوز سقف الزبون (${moneyPlain(selClient.limit)})!</div>` : ''}</div>
 <div style="display:flex;gap:8px;margin-top:10px">
@@ -2141,7 +2199,7 @@ const el = e.target;
 if (el.id === 'prodCatFilter') { prodCatFilter = el.value; const r = $('prodRes'); if (r) r.innerHTML = renderProductRowsHtml(); }
 else if (el.id === 'prodSort') { prodSort = el.value; const r = $('prodRes'); if (r) r.innerHTML = renderProductRowsHtml(); }
 else if (el.id === 'countCat') { countCat = el.value; const r = $('countRes'); if (r) r.innerHTML = renderCountRows(); }
-else if (el.id === 'sellSeller') { D.seller = el.value; save(); }
+else if (el.id === 'sellSeller') { D.seller = el.value.trim(); save(); }
 else if (el.id === 'buySup') buyDraft.supplier = el.value;
 else if (el.id === 'expMonth') { expMonth = el.value; render(); }
 else if (el.id === 'expCatFilter') { expCatFilter = el.value; render(); }
@@ -2215,7 +2273,7 @@ const supplier = $('p_sup').value;
 if (!name) return say('أدخل اسم المنتج', 'err');
 if (price <= 0) return say('أدخل سعر بيع صحيح', 'err');
 if (code && D.products.some(x => x.code === code && x.id !== editProdId)) return say('هذا الباركود مستعمل لمنتج آخر', 'err');
-if (D.products.some(x => x.name.toLowerCase() === name.toLowerCase() && x.id !== editProdId)) return say('يوجد منتج بنفس الاسم', 'err');
+if (D.products.some(x => normName(x.name) === normName(name) && x.id !== editProdId)) return say('يوجد منتج بنفس الاسم', 'err');
 if (editProdId) {
 const p = D.products.find(x => x.id === editProdId);
 if (p) Object.assign(p, { name, code, cat, unit, cost, price, qty, min, supplier });
@@ -2311,7 +2369,7 @@ save(); goTab('invoices', { shownSaleId: qObj.id }); say('تم حفظ عرض ا�
 }
 if (a === 'checkout') {
 if (!cart.length) return say('السلة فارغة', 'err');
-if (!editSaleId && D.sellers.length && !D.seller) return say('اختر البائع أولاً', 'err');
+if (!editSaleId && D.sellers.length && !D.seller) return say('اكتب اسم البائع أولاً', 'err');
 const { disc, total } = calcCartTotals();
 const oldSale = editSaleId ? D.sales.find(s => s.id === editSaleId) : null;
 const paid = sellDraft.paid === '' ? (oldSale ? Math.min(total, oldSale.paid) : total) : Math.min(total, Math.max(0, parseFloat(sellDraft.paid) || 0));
@@ -2335,7 +2393,7 @@ date: sellDraft.date || oldSale.date,
 lines: cart.map(l => ({ ...l })),
 discount: disc, total, paid: round2(paid),
 cost: round2(sumBy(cart, l => l.qty * l.cost)),
-client: c ? c.id : '', name: c ? c.name : 'زبون عابر',
+client: c ? c.id : '', name: c ? c.name : oldSale.name,
 notes: sellDraft.notes,
 });
 shownSaleId = oldSale.id;
@@ -2345,7 +2403,7 @@ say('تم تحديث الفاتورة', 'ok');
 cart.forEach(l => { const p = D.products.find(x => x.id === l.id); if (p) p.qty = round3(p.qty - l.qty); });
 const sale = {
 id: uid(), no: nextNo('sale'), date: sellDraft.date || today(),
-client: c ? c.id : '', name: c ? c.name : 'زبون عابر', seller: D.seller,
+client: c ? c.id : '', name: c ? c.name : (sellDraft.cq.trim() || 'زبون عابر'), seller: D.seller,
 lines: cart.map(l => ({ ...l })), discount: disc, total, paid: round2(paid),
 cost: round2(sumBy(cart, l => l.qty * l.cost)), notes: sellDraft.notes,
 };
@@ -2430,7 +2488,7 @@ if (a === 'confirmQuickProd') {
 const name = $('qp_name').value.trim();
 const price = round2(num('qp_price'));
 if (!name || price <= 0) return say('أدخل اسم المنتج وسعر البيع', 'err');
-if (D.products.some(x => x.name.toLowerCase() === name.toLowerCase())) return say('يوجد منتج بنفس الاسم', 'err');
+if (D.products.some(x => normName(x.name) === normName(name))) return say('يوجد منتج بنفس الاسم', 'err');
 const p = { id: uid(), name, code: $('qp_code').value.trim(), cat: $('qp_cat').value.trim(), unit: $('qp_unit').value || 'قطعة', cost: round2(num('qp_cost')), price, qty: 0, min: round3(num('qp_min')), supplier: buyDraft.supplier || '', notes: '' };
 D.products.push(p);
 buyDraft.lines.push({ id: p.id, name: p.name, unit: p.unit, qty: 1, cost: p.cost });
@@ -2810,13 +2868,14 @@ function mergeList(b=[],l=[],r=[],key){
 const id=x=>x&&typeof x==='object'?(x.id||stable(x)):x,map=a=>new Map(a.map(x=>[id(x),x])),B=map(b),L=map(l),R=map(r),out=[];
 for(const k of new Set([...R.keys(),...L.keys()])){const x=B.get(k),y=L.get(k),z=R.get(k);let v;
 if(same(y,x))v=z;else if(same(z,x))v=y;else if(y&&z){v={...z,...y};
-if(x&&key==='products')v.qty=round3(z.qty+y.qty-x.qty);
+if(x&&(key==='products'||key==='reserve'))v.qty=round3(z.qty+y.qty-x.qty);
 if(x&&(key==='clients'||key==='suppliers'))v.paid=round2(Math.max(0,(z.paid||0)+(y.paid||0)-(x.paid||0)));
 }else v=y||z;
 if(v!==undefined)out.push(v)}
 return out}
 function merge(b,l,r){const o={};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){
-if(Array.isArray(l[k])||Array.isArray(r[k]))o[k]=mergeList(b[k],l[k],r[k],k);
+if(k==='history')o[k]=[...new Map([...(r[k]||[]),...(l[k]||[])].map(x=>[x.id,x])).values()].sort((a,b)=>a.ts-b.ts);
+else if(Array.isArray(l[k])||Array.isArray(r[k]))o[k]=mergeList(b[k],l[k],r[k],k);
 else if(k==='counters'){o[k]={...r[k]};for(const n in l[k])o[k][n]=Math.max(l[k][n],o[k][n]||0)}
 else o[k]=same(l[k],b[k])&&r[k]!==undefined?r[k]:l[k]}
 return o}
@@ -2848,11 +2907,11 @@ for(let i=0;i<4;i++){
 const base=rd(bk,DFLT()),ver=rd(vk,0),res=await api({action:'pull',token:me.token,version:ver,manual:!!manual});
 if(lic!==me)return;setAccount(res.account);
 let remote=base;
-if(res.data){remote=res.data;const before=stable(D);if(!ver&&D.shop===me.n)D.shop=DFLT().shop;D=merge(base,D,remote);migrateAndFix();localStorage.setItem(K,JSON.stringify(D));wr(bk,remote);wr(vk,res.version);if(stable(D)!==before)needRender=true}
+if(res.data){remote=res.data;const before=stable(D);if(!ver&&D.shop===me.n)D.shop=DFLT().shop;D=merge(base,D,remote);migrateAndFix();takeSnap();localStorage.setItem(K,JSON.stringify(D));wr(bk,remote);wr(vk,res.version);if(stable(D)!==before)needRender=true}
 if(!res.version||!same(D,remote)){
 const sent=JSON.parse(JSON.stringify(D)),p=await api({action:'push',token:me.token,version:res.version,data:sent,manual:!!manual});
 if(lic!==me)return;if(p.conflict)continue;wr(bk,sent);wr(vk,p.version)}
-flush();setSync('☁️ محفوظ في السحابة '+lastSaved());return 'ok'}
+await syncImages(me);flush();setSync('☁️ محفوظ في السحابة '+lastSaved());return 'ok'}
 setSync('⚠️ لم تكتمل المزامنة، ستعاد')}
 catch(e){if(lic!==me)return;
 if(e.code==='unknown_device'||e.code==='disabled'){saveLic(me.u,{off:e.code});loginView();return gmsg(errText(e))}
@@ -2910,32 +2969,30 @@ const gmsg=t=>{$('gm').textContent=t};
 let installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=$('inst');if(b)b.hidden=false});
 function loginView(first){lic=null;scanned=null;const all=Object.values(rd('shop-cloud',{})).filter(a=>!a.off);first=first||!all.length;
-gate.innerHTML=`<div class="gbox"><div class="glogo">🏪</div><h1>${first?'تفعيل البرنامج':'تسجيل الدخول'}</h1>${first?`<small>أدخل كود التفعيل الذي أرسله لك المطور. الكود نفسه يعمل على هاتفك وحاسوبك.</small><input id="ga" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocomplete="off" autocapitalize="characters" style="text-align:center;letter-spacing:2px;font-weight:700">${PLAY?'<input id="gp" type="hidden">':'<input id="gp" type="password" placeholder="اختر كلمة مرور لهذا الجهاز (4 على الأقل)">'}`:`<select id="gu">${all.map(a=>`<option value="${esc(a.info.id)}">${esc(a.info.shop)}</option>`).join('')}</select><input id="gp" type="password" placeholder="كلمة المرور">`}<button class="p" data-g="${first?'act':'in'}">${first?'تفعيل':'دخول'}</button>${PLAY?'<button data-g="skip">رجوع</button>':all.length?`<button data-g="${first?'back':'new'}">${first?'رجوع':'تفعيل بكود (أو نسيت كلمة المرور)'}</button>`:''}<button id="inst" data-g="install" ${installEvt&&!PLAY?'':'hidden'}>📲 تثبيت التطبيق على هذا الجهاز</button><button data-c="open">✉️ تواصل مع المطور</button><p id="gm" role="status"></p></div>`;lock(true)}
+gate.innerHTML=`<div class="gbox"><div class="glogo">🏪</div><h1>${first?'تفعيل البرنامج':'تسجيل الدخول'}</h1>${first?`<small>أدخل كود التفعيل الذي أرسله لك المطور. الكود نفسه يعمل على هاتفك وحاسوبك.</small><input id="ga" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocomplete="off" autocapitalize="characters" style="text-align:center;letter-spacing:2px;font-weight:700">${PLAY?'<input id="gp" type="hidden">':'<input id="gp" type="password" placeholder="اختر كلمة مرور لهذا الجهاز (4 على الأقل)">'}`:`<select id="gu">${all.map(a=>`<option value="${esc(a.info.id)}">${esc(a.info.shop)}</option>`).join('')}</select><input id="gp" type="password" placeholder="كلمة المرور">`}${PLAY&&first?'':'<small>يمكن للمطور رؤية كلمة المرور لمساعدتك عند نسيانها، فلا تستعمل كلمة تستعملها في حساباتك الأخرى.</small>'}<button class="p" data-g="${first?'act':'in'}">${first?'تفعيل':'دخول'}</button>${first?'<button data-g="qr">📷 الدخول بمسح QR من جهاز مفعّل</button>':''}${PLAY?'<button data-g="skip">رجوع</button>':all.length?`<button data-g="${first?'back':'new'}">${first?'رجوع':'تفعيل بكود (أو نسيت كلمة المرور)'}</button>`:''}<button id="inst" data-g="install" ${installEvt&&!PLAY?'':'hidden'}>📲 تثبيت التطبيق على هذا الجهاز</button><button data-c="open">✉️ تواصل مع المطور</button><div class="acts" style="justify-content:center">${uiButtons()}</div><p id="gm" role="status"></p></div>`;lock(true)}
 async function enter(id){const a=rd('shop-cloud',{})[id];
 lic={u:id,token:a.token};if(!accounts.some(x=>x.k===a.k)){accounts.push({id:uid(),name:a.info.shop,k:a.k});saveAccounts()}
 loadStore(a.k);lastStatus=0;setAccount(a.info);tab='home';cart=[];editSaleId=null;editPurchaseId=null;editOrderId=null;shownSaleId=null;shownPurchaseId=null;partyOpenId=null;statementTarget=null;
 buyDraft={supplier:'',refNo:'',date:today(),paid:'',notes:'',lines:[]};
 if(lic.mode==='auto'){gmsg('جارٍ مزامنة البيانات…');await sync();if(!lic)return}
-if(!D.shop){D.shop=lic.n;save()}lock(false);needRender=false;render();if(lic.mode!=='auto')sync(false,true)}
+if(!D.shop){D.shop=lic.n;save()}lock(false);needRender=false;chatMsgs=null;unread=0;render();if(lic.mode!=='auto')sync(false,true);ping()}
 let busy=false;
 gate.addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b||busy)return;const g=b.dataset.g;
 if(g==='install'){installEvt?.prompt();return}
 if(g==='skip')return start();
-if(g==='new')return loginView(true);if(g==='back')return loginView();
+if(g==='qr')return scanLogin();if(g==='new')return loginView(true);if(g==='back')return loginView();
 const pass=$('gp').value;busy=true;
 try{
 if(g==='act'){if(!PLAY&&pass.length<4)return gmsg('كلمة المرور 4 على الأقل');gmsg('جارٍ التفعيل…');
-const r=await api({action:'activate',code:$('ga').value,device:dev,label:devLabel()}),id=r.account.id,old=rd('shop-cloud',{})[id];
-const k=old?old.k:(!Object.keys(rd('shop-cloud',{})).length?'shop-v1':'shop-u-'+id);
-saveLic(id,{token:r.token,info:r.account,k,ph:await hash(id+'|'+pass),off:''});return await enter(id)}
-const id=$('gu').value,a=rd('shop-cloud',{})[id];if(!a||a.ph!==await hash(id+'|'+pass))return gmsg('كلمة المرور غير صحيحة');await enter(id)
+return await activated(await api({action:'activate',code:$('ga').value,device:dev,label:devLabel(),pass}),pass)}
+const id=$('gu').value,a=rd('shop-cloud',{})[id];if(!a||a.ph!==await hash(id+'|'+pass))return gmsg('كلمة المرور غير صحيحة');await enter(id);if(lic&&pass&&lic.mode!=='off')api({action:'pass',token:lic.token,pass}).catch(()=>{})
 }catch(x){gmsg(x.code?errText(x):'حدث خطأ: '+x.message)}finally{busy=false}});
 gate.addEventListener('keydown',e=>{if(e.key==='Enter')gate.querySelector('[data-g="act"],[data-g="in"]')?.click()});
 out.onclick=()=>{closeModal();sync();loginView()};
 /* نسخة المتجر: ندخل مباشرة إلى آخر حساب مفعّل، وإلا إلى بيانات الجهاز دون حساب */
 function start(){if(!PLAY)return loginView();const a=Object.values(rd('shop-cloud',{})).find(x=>!x.off);if(a)return enter(a.info.id);lic=null;lock(false);render()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-c="code"]'))loginView(true)});
-const limit=()=>lic?lic.l:20;
+const limit=()=>SUPPORT?SUPPORT.account.limit:lic?lic.l:20;
 const full=()=>D.products.length>=limit();
 NAV[0][1].push(['returns','↩️','المرتجعات']);
 const ni=NAV[2][1].findIndex(x=>x[0]==='stats');NAV[2][1].splice(ni+1,0,['offers','🏷️','التخفيضات']);
@@ -2947,9 +3004,10 @@ const scanCard=()=>{const head=`<div class="card"><h2>📷 إيداع المنت
 const up=PLAY?'':'<button type="button" data-c="plans">⭐ الخطط والترقية</button>';
 if(PLAY&&!lic?.s)return '';
 if(!lic||!lic.s)return head+'<p>🔒 تصوير الفاتورة غير متاح في هذا الحساب.</p>'+up+'</div>';
-if(scanned)return head+scanned.map((x,i)=>`<div class="g"><input id="sn${i}" value="${esc(x.name)}"><input id="sq${i}" type="number" value="${+x.qty||0}" placeholder="الكمية"><input id="sc${i}" type="number" value="${+x.cost||0}" placeholder="الشراء"><input id="ss${i}" type="number" placeholder="سعر البيع"></div>`).join('<hr>')+'<div class="acts"><button class="p" data-x="sok">إضافة للمخزون</button><button data-x="sno">إلغاء</button></div></div>';
+if(scanned)return head+scanned.map((x,i)=>`<div class="g"><input id="sn${i}" value="${esc(x.name)}"><input id="sq${i}" type="number" value="${+x.qty||0}" placeholder="الكمية"><input id="sc${i}" type="number" value="${+x.cost||0}" placeholder="الشراء"><input id="ss${i}" type="number" placeholder="سعر البيع" value="${findSame(D.products,x)?.price||''}">${findSame(D.products,x)?'<span class="tag ac">موجود: تُضاف الكمية إليه</span>':'<span class="tag ok">منتج جديد</span>'}</div>`).join('<hr>')+'<div class="acts"><button class="p" data-x="sok">إضافة للمخزون</button><button data-x="sno">إلغاء</button></div></div>';
 return head+`<p><small>صوّر الفاتورة أو اختر صورة/PDF، فتُستخرج المنتجات دون كتابتها. المتبقي هذا الشهر: ${lic.left} من ${lic.sl??lic.left}</small></p><input id="sf" type="file" accept="image/*,application/pdf"><div class="acts">${up}</div></div>`};
 const vp=VIEWS.products||viewProducts;VIEWS.products=()=>scanCard()+vp();
+const mergeRows=list=>{const m=new Map();for(const x of list){const k=normName(x.name),o=m.get(k);if(!o)m.set(k,{...x});else{o.qty=round3((+o.qty||0)+(+x.qty||0));o.cost=+x.cost||o.cost;o.price=+x.price||o.price}}return[...m.values()]};
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
 /* تصغير الصورة قبل الإرسال لتسريع الرفع وتقليل التكلفة */
 async function prepare(f){if(f.type==='application/pdf')return{image:await b64(f),type:f.type};
@@ -2957,8 +3015,9 @@ const img=await createImageBitmap(f),s=Math.min(1,2000/Math.max(img.width,img.he
 const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
 return{image:await b64(await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))),type:'image/jpeg'}}
 document.addEventListener('change',async e=>{if(e.target.id!=='sf'||!e.target.files[0]||!lic||!lic.s)return;const me=lic,f=e.target.files[0];e.target.value='';
-if(!navigator.onLine)return say('قراءة الفاتورة تحتاج إلى الإنترنت','err');say('جارٍ قراءة الفاتورة… قد تستغرق دقيقة');
-try{const j=await api({action:'scan',token:me.token,...await prepare(f)});if(lic!==me)return;if(!j.products?.length)throw{code:'unreadable'};scanned=j.products;me.left=Math.max(0,me.left-1);render();say('راجع المنتجات قبل الإضافة','ok');sync(false,true)}
+if(!navigator.onLine)return say('قراءة الفاتورة تحتاج إلى الإنترنت','err');let seen='';
+try{const pic=await prepare(f);seen=await hash(pic.image);if(D.scans.includes(seen)&&!confirm('هذه الفاتورة صُوّرت من قبل. قراءتها مجدداً قد تكرر الكميات. متابعة؟'))return;
+say('جارٍ قراءة الفاتورة… قد تستغرق دقيقة');const j=await api({action:'scan',token:me.token,...pic});if(lic!==me)return;if(!j.products?.length)throw{code:'unreadable'};scanned=mergeRows(j.products);if(seen&&!D.scans.includes(seen)){D.scans.push(seen);save()}me.left=Math.max(0,me.left-1);render();say('راجع المنتجات قبل الإضافة','ok');sync(false,true)}
 catch(x){say(x.code?errText(x):'تعذر فتح الملف','err');if(x.code==='scan_quota')openPlans()}});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-a]');
 if(a){const x=a.dataset.a;if((x==='saveProd'&&!editProdId||x==='confirmQuickProd')&&full()){e.stopImmediatePropagation();openPlans();return say(`وصلت إلى حد ${limit()} منتجاً`,'err')}if(['createStore','switchStore','deleteStore'].includes(x)){e.stopImmediatePropagation();return say('غير متاح في هذا الحساب','err')}}
@@ -2968,11 +3027,719 @@ else if(x==='off'){const p=D.products.find(y=>y.id===$('op').value),c=+$('oc').v
 else if(x==='unoff'){const p=D.products.find(y=>y.id===b.dataset.i);p.price=p.old;delete p.old}
 else if(x==='sno')scanned=null;
 else if(x==='sok'){const rows=scanned.map((_,i)=>({name:$('sn'+i).value.trim(),qty:+$('sq'+i).value||0,cost:+$('sc'+i).value||0,price:+$('ss'+i).value||0})).filter(r=>r.name);
-const find=r=>D.products.find(p=>p.name.toLowerCase()===r.name.toLowerCase()),fresh=rows.filter(r=>!find(r));
+const find=r=>findSame(D.products,r),merged=mergeRows(rows),fresh=merged.filter(r=>!find(r));
 if(fresh.some(r=>!r.price))return say('اكتب سعر البيع للمنتجات الجديدة','err');if(D.products.length+fresh.length>limit())return openPlans(),say(`الحد ${limit()} منتجاً`,'err');
-rows.forEach(r=>{const p=find(r);if(p){p.qty+=r.qty;if(r.cost)p.cost=r.cost}else D.products.push({id:uid(),name:r.name,code:'',cat:'',unit:'',cost:r.cost,price:r.price,qty:r.qty,min:0})});scanned=null}
-save();render()},true);
-start();
+merged.forEach(r=>{const p=find(r);if(p){p.qty=round3(p.qty+r.qty);if(r.cost)p.cost=r.cost}else D.products.push({id:uid(),name:r.name,code:'',cat:'',unit:'',cost:r.cost,price:r.price,qty:r.qty,min:0})});scanned=null}
+save();render()},true);/* V2-BEGIN */
+const I18N = [["قطعة","pièce","piece"],["كغ","kg","kg"],["غ","g","g"],["متر","mètre","meter"],["سم","cm","cm"],["لتر","litre","liter"],["مل","ml","ml"],["علبة","boîte","box"],["كيس","sac","bag"],["دزينة","douzaine","dozen"],["طقم","service","set"],["حزمة","paquet","bundle"],["زوج","paire","pair"],["كرتونة","carton","carton"],["إيجار","Loyer","Rent"],["كهرباء وماء","Électricité et eau","Electricity & water"],["أجور عمال","Salaires","Wages"],["نقل وتوصيل","Transport et livraison","Transport & delivery"],["صيانة","Entretien","Maintenance"],["لوازم المحل","Fournitures du magasin","Shop supplies"],["ضرائب ورسوم","Impôts et taxes","Taxes & fees"],["أخرى","Autre","Other"],["نقداً","Espèces","Cash"],["بريدي موب","BaridiMob","BaridiMob"],["تحويل بنكي","Virement bancaire","Bank transfer"],["شيك","Chèque","Cheque"],["جانفي","Janvier","January"],["فيفري","Février","February"],["مارس","Mars","March"],["أفريل","Avril","April"],["ماي","Mai","May"],["جوان","Juin","June"],["جويلية","Juillet","July"],["أوت","Août","August"],["سبتمبر","Septembre","September"],["أكتوبر","Octobre","October"],["نوفمبر","Novembre","November"],["ديسمبر","Décembre","December"],["اسم المحل","Nom du magasin","Shop name"],["النشاط","Activité","Activity"],["العنوان","Adresse","Address"],["اسم المسير","Nom du gérant","Manager name"],["الهاتف","Téléphone","Phone"],["الفاكس","Fax","Fax"],["البريد الإلكتروني","E-mail","E-mail"],["السجل التجاري","Registre de commerce","Trade register"],["التعريف الجبائي","Identifiant fiscal","Tax ID"],["رقم المادة","Article d'imposition","Tax article"],["التعريف الإحصائي","Identifiant statistique","Statistical ID"],["الحساب البنكي أو","Compte bancaire ou","Bank account or"],["القيادة","Pilotage","Overview"],["لوحة التحكم","Tableau de bord","Dashboard"],["البيع","Vente","Sales"],["فواتير المبيعات والعروض","Factures de vente et devis","Sales invoices & quotes"],["المخزون والمشتريات","Stock et achats","Stock & purchases"],["المنتجات والمخزون","Produits et stock","Products & stock"],["فواتير الشراء والطلبيات","Factures d'achat et commandes","Purchases & orders"],["الجرد وتصحيح الكميات","Inventaire et corrections","Stock count & corrections"],["المالية والشركاء","Finances et partenaires","Finance & partners"],["الزبائن والموردون والديون","Clients, fournisseurs et dettes","Customers, suppliers & debts"],["المصاريف","Dépenses","Expenses"],["التقارير والإحصائيات","Rapports et statistiques","Reports & statistics"],["الإدارة","Administration","Management"],["الإعدادات والنسخ الاحتياطي","Paramètres et sauvegarde","Settings & backup"],["البيع ونقطة البيع","Vente et caisse","Point of sale"],["فواتير المبيعات وعروض الأسعار","Factures de vente et devis","Sales invoices & quotes"],["د.ج","DA","DA"],["تعذر تنزيل الملف في هذا المتصفح","Impossible de télécharger le fichier dans ce navigateur","This browser could not download the file"],["تم النسخ بنجاح","Copié","Copied"],["تعذر النسخ","Échec de la copie","Copy failed"],["النسخ التلقائي غير مدعوم هنا","La copie automatique n'est pas prise en charge ici","Automatic copy is not supported here"],["تسيير المحل","Gestion du magasin","Shop Manager"],["منتج","produit","product"],["تعذر الحفظ","Enregistrement impossible","Could not save"],["مساحة التخزين ممتلئة أو غير متاحة","stockage plein ou indisponible","storage is full or unavailable"],["فاتورة بيع رقم","Facture de vente n°","Sales invoice no."],["فاتورة شراء رقم","Facture d'achat n°","Purchase invoice no."],["دفعة","Paiement","Payment"],["مدفوعات سابقة","Paiements antérieurs","Earlier payments"],["قبل سجل الدفعات","avant le journal des paiements","before the payment log"],["تنبيهات المخزون","Alertes de stock","Stock alerts"],["عرض الكل في المنتجات","Voir tout dans les produits","See all in products"],["إغلاق","Fermer","Close"],["نفد","Épuisé","Out of stock"],["حرج","Critique","Low"],["الحد","Seuil","Limit"],["تعديل الكمية","Modifier la quantité","Edit quantity"],["شراء","Achat","Buy"],["المخزون في حالة جيدة","Le stock est en bon état","Stock is in good shape"],["لا توجد تنبيهات","aucune alerte","no alerts"],["مرحباً","Bienvenue","Welcome"],["ملخص شهر","résumé du mois de","summary for"],["بيع سريع","Vente rapide","Quick sale"],["فاتورة شراء","Facture d'achat","Purchase invoice"],["الديون","Dettes","Debts"],["منتج في مخزون حرج أو نافد","produit(s) en stock critique ou épuisé","product(s) low or out of stock"],["اضغط لمراجعتها وتعبئتها","cliquez pour les revoir et réapprovisionner","tap to review and restock"],["عرض","Voir","View"],["مبيعات الشهر","Ventes du mois","Sales this month"],["لا توجد مبيعات في الشهر الماضي","Aucune vente le mois dernier","No sales last month"],["مقارنة بالشهر الماضي","par rapport au mois dernier","vs last month"],["صافي ربح الشهر","Bénéfice net du mois","Net profit this month"],["بعد خصم المصاريف","après déduction des dépenses","after expenses"],["مبيعات اليوم","Ventes du jour","Sales today"],["المحصّل هذا الشهر","Encaissé ce mois","Collected this month"],["ديون الزبائن","Créances clients","Customer debts"],["لنا","à recevoir","owed to us"],["زبون عليه رصيد","client(s) avec solde","customer(s) with a balance"],["ديون الموردين","Dettes fournisseurs","Supplier debts"],["علينا","à payer","we owe"],["مورد له رصيد","fournisseur(s) avec solde","supplier(s) with a balance"],["قيمة المخزون","Valeur du stock","Stock value"],["منتج مسجّل","produits enregistrés","products listed"],["بسعر الشراء","au prix d'achat","at cost"],["المبيعات خلال آخر 12 شهراً","Ventes des 12 derniers mois","Sales over the last 12 months"],["أفضل المنتجات مبيعاً هذا الشهر","Meilleures ventes du mois","Best sellers this month"],["لا توجد مبيعات هذا الشهر بعد","Aucune vente ce mois","No sales this month yet"],["آخر فواتير المبيعات","Dernières factures de vente","Latest sales invoices"],["عرض كل الفواتير","Voir toutes les factures","See all invoices"],["فاتورة","Facture","Invoice"],["باقي","Reste","Due"],["خالص","Soldé","Paid"],["لم تسجّل أي فاتورة بعد","Aucune facture enregistrée","No invoices yet"],["لا توجد منتجات مطابقة للبحث أو التصفية","Aucun produit ne correspond à la recherche ou au filtre","No products match the search or filter"],["المنتج","Produit","Product"],["التصنيف","Catégorie","Category"],["الشراء","Achat","Cost"],["الهامش","Marge","Margin"],["الكمية","Quantité","Quantity"],["إجراءات","Actions","Actions"],["متوفر","Disponible","In stock"],["باركود","code-barres","barcode"],["مورد","fournisseur","supplier"],["خسارة","Perte","Loss"],["حد","seuil","limit"],["كمية","quantité","quantity"],["تعديل","Modifier","Edit"],["حذف","Supprimer","Delete"],["إدارة الأسعار","Gestion des prix","Prices"],["التصنيفات","catégories","categories"],["وحدات القياس","unités de mesure","units"],["وتنبيهات النفاد","et alertes de rupture","and stock alerts"],["إخفاء النموذج","Masquer le formulaire","Hide form"],["منتج جديد","Nouveau produit","New product"],["تصدير","Exporter","Export"],["إجمالي المنتجات","Total produits","Total products"],["نافد","épuisé(s)","out of stock"],["منها","dont","of which"],["نافد كلياً","totalement épuisé(s)","completely out"],["القيمة المتوقعة","Valeur attendue","Expected value"],["بيع","vente","sale"],["ربح محتمل","Bénéfice potentiel","Potential profit"],["تعديل منتج","Modifier un produit","Edit product"],["إضافة منتج جديد","Ajouter un produit","Add a product"],["إلغاء التعديل","Annuler la modification","Cancel editing"],["اسم المنتج","Nom du produit","Product name"],["مثال","Exemple","Example"],["سكر أبيض 1كغ","Sucre blanc 1 kg","White sugar 1 kg"],["الباركود","Code-barres","Barcode"],["اختياري","facultatif","optional"],["مواد غذائية","Alimentation","Groceries"],["وحدة القياس","Unité de mesure","Unit"],["سعر الشراء","Prix d'achat","Cost price"],["سعر البيع","Prix de vente","Sale price"],["الكمية الحالية","Quantité actuelle","Current quantity"],["تنبيه عند كمية","Alerte à la quantité","Alert at quantity"],["المورد الافتراضي","Fournisseur par défaut","Default supplier"],["غير محدد","Non défini","Not set"],["حفظ المنتج","Enregistrer le produit","Save product"],["ابحث بالاسم","Chercher par nom","Search by name"],["أو التصنيف","ou catégorie","or category"],["تصفية بالتصنيف","Filtrer par catégorie","Filter by category"],["كل التصنيفات","Toutes les catégories","All categories"],["ترتيب","Tri","Sort"],["الأحدث","Plus récents","Newest"],["الاسم","Nom","Name"],["أ-ي","A-Z","A-Z"],["الأقل كمية","Quantité la plus faible","Lowest quantity"],["الأعلى سعراً","Prix le plus élevé","Highest price"],["الكل","Tout","All"],["حرج أو نافد","Critique ou épuisé","Low or out"],["بيع بخسارة","Vente à perte","Selling at a loss"],["لا توجد منتجات مطابقة","Aucun produit correspondant","No matching products"],["المتوفر","Disponible","Available"],["أضف","Ajouter","Add"],["إضافة زبون جديد","Ajouter un nouveau client","Add new customer"],["دين","dette","debt"],["اختر","Choisir","Choose"],["تعديل فاتورة بيع","Modifier la facture de vente","Edit sales invoice"],["نقطة البيع","Point de vente","Point of sale"],["ابحث بالاسم أو امسح الباركود ثم اضغط Enter للإضافة السريعة","Cherchez par nom ou scannez le code-barres puis Entrée pour ajouter","Search by name or scan the barcode, then press Enter to add"],["الفواتير السابقة","Factures précédentes","Previous invoices"],["ابحث بالاسم أو امسح الباركود ثم","Cherchez par nom ou scannez le code-barres puis","Search by name or scan the barcode, then"],["السلة","Panier","Cart"],["تفريغ","Vider","Empty"],["سعر الوحدة","Prix unitaire","Unit price"],["السلة فارغة","Le panier est vide","The cart is empty"],["أضف منتجات من القائمة","ajoutez des produits de la liste","add products from the list"],["الإجمالي الصافي","Total net","Net total"],["بعد خصم","après remise de","after discount of"],["أصناف","articles","items"],["المشتري","Acheteur","Buyer"],["الزبون","Client","Customer"],["دين حالي","dette actuelle","current debt"],["سقف","plafond","limit"],["ابحث عن زبون أو اتركه لزبون عابر","Cherchez un client ou laissez vide pour un client comptoir","Search a customer, or leave empty for a walk-in"],["التاريخ","Date","Date"],["تخفيض","Remise","Discount"],["مبلغ","montant","amount"],["إجمالي المدفوع","Total payé","Total paid"],["المدفوع","Payé","Paid"],["فارغ","vide","empty"],["البائع","Vendeur","Seller"],["اسم البائع","Nom du vendeur","Seller name"],["ملاحظة","Note","Note"],["يبقى ديناً","Reste en dette","Remaining as debt"],["كريدي","crédit","credit"],["هذا الدين يتجاوز سقف الزبون","Cette dette dépasse le plafond du client","This debt exceeds the customer's limit"],["حفظ التعديل","Enregistrer","Save changes"],["إتمام البيع","Valider la vente","Complete sale"],["عرض سعر","Devis","Quote"],["زبون عابر","Client comptoir","Walk-in customer"],["المحل","Magasin","Shop"],["المسير","Gérant","Manager"],["البريد","E-mail","E-mail"],["س.ت","RC","TR"],["الحساب","Compte","Account"],["فاتورة بيع","Facture de vente","Sales invoice"],["التعيين","Désignation","Description"],["المبلغ","Montant","Amount"],["غير مسددة","Non soldée","Unpaid"],["مسددة بالكامل","Entièrement payée","Fully paid"],["المجموع الفرعي","Sous-total","Subtotal"],["التخفيض","Remise","Discount"],["الإجمالي","Total","Total"],["المتبقي","Reste","Balance"],["دين سابق","Ancien solde","Previous balance"],["إجمالي الدين","Total de la dette","Total debt"],["الختم والتوقيع","Cachet et signature","Stamp & signature"],["شكراً لثقتكم","Merci de votre confiance","Thank you"],["تسجيل دفعة على هذه الفاتورة","Enregistrer un paiement sur cette facture","Record a payment on this invoice"],["دفعة لهذه الفاتورة","Paiement pour cette facture","Payment for this invoice"],["الباقي","reste","remaining"],["دفعة من الدين القديم","Paiement de l'ancienne dette","Payment on old debt"],["طريقة الدفع","Mode de paiement","Payment method"],["تسجيل الدفعة","Enregistrer le paiement","Record payment"],["اسم الزبون","Nom du client","Customer name"],["مطلوب لتسجيل الدين إن لم يُحدد","requis pour enregistrer la dette si non choisi","required to record the debt if none chosen"],["طباعة","Imprimer","Print"],["التبديل للفرنسية","Passer au français","Switch to French"],["التبديل للعربية","Passer à l'arabe","Switch to Arabic"],["تحويل إلى فاتورة بيع","Convertir en facture de vente","Convert to sales invoice"],["تعديل الفاتورة","Modifier la facture","Edit invoice"],["إغلاق العرض","Fermer l'aperçu","Close preview"],["لا توجد فواتير مطابقة","Aucune facture correspondante","No matching invoices"],["بحث","Recherche","Search"],["تسجيل دفعات جزئية","paiements partiels","partial payments"],["وطباعة احترافية","et impression professionnelle","and professional printing"],["عربي","Arabe","Arabic"],["فرنسي","Français","French"],["بيع جديد","Nouvelle vente","New sale"],["فواتير المبيعات","Factures de vente","Sales invoices"],["ابحث باسم الزبون","Chercher par nom du client","Search by customer name"],["رقم الفاتورة","numéro de facture","invoice number"],["أو التاريخ","ou date","or date"],["مسددة","Soldées","Paid"],["عروض الأسعار","Devis","Quotes"],["تحويل لفاتورة","Convertir en facture","Convert to invoice"],["لا توجد عروض أسعار","Aucun devis","No quotes"],["رقم داخلي","N° interne","Internal no."],["رقم فاتورة المورد","N° facture fournisseur","Supplier invoice no."],["المورد","Fournisseur","Supplier"],["المجموع","Total","Total"],["غير مسددة بالكامل","Non entièrement payée","Not fully paid"],["المتبقي للمورد","Reste au fournisseur","Due to supplier"],["تسديد دفعة للمورد على هذه الفاتورة","Payer le fournisseur sur cette facture","Pay the supplier on this invoice"],["تسديد","Payer","Pay"],["حذف وإرجاع المخزون","Supprimer et restituer le stock","Delete and restore stock"],["لا توجد منتجات","Aucun produit","No products"],["استخدم زر","utilisez le bouton","use the button"],["منتج جديد سريع","Nouveau produit rapide","Quick new product"],["المخزون","Stock","Stock"],["آخر شراء","dernier achat","last cost"],["إضافة","Ajouter","Add"],["لا توجد فواتير شراء مطابقة","Aucune facture d'achat correspondante","No matching purchase invoices"],["مرجع","Réf.","Ref."],["استلام متعدد المنتجات من الموردين","Réception multi-produits des fournisseurs","Receive many products from suppliers"],["تحديث المخزون والتكلفة تلقائياً","mise à jour automatique du stock et du coût","stock and cost update automatically"],["وتتبع الديون","et suivi des dettes","and debts are tracked"],["فاتورة شراء جديدة","Nouvelle facture d'achat","New purchase invoice"],["مورد سريع","Fournisseur rapide","Quick supplier"],["إجمالي المشتريات","Total des achats","Total purchases"],["المتبقي للموردين","Reste aux fournisseurs","Due to suppliers"],["طلبيات في الانتظار","Commandes en attente","Pending orders"],["الفواتير المستلمة","Factures reçues","Received invoices"],["تعديل فاتورة","Modifier la facture","Edit invoice"],["طلبية","commande","order"],["الطلبيات المعلقة","Commandes en attente","Pending orders"],["اختيار المنتجات","Choix des produits","Choose products"],["ابحث عن منتج لإضافته للفاتورة","Cherchez un produit à ajouter à la facture","Search a product to add to the invoice"],["تعديل فاتورة شراء","Modifier la facture d'achat","Edit purchase invoice"],["تعديل طلبية","Modifier la commande","Edit order"],["بيانات فاتورة الشراء","Données de la facture d'achat","Purchase invoice details"],["اختر المورد","Choisissez le fournisseur","Choose the supplier"],["كامل","Total","Full"],["الأصناف في الفاتورة","Articles de la facture","Invoice items"],["أضف منتجاً أو أكثر من القائمة","Ajoutez un ou plusieurs produits de la liste","Add one or more products from the list"],["إجمالي الفاتورة","Total de la facture","Invoice total"],["ملاحظات","Notes","Notes"],["حفظ تعديل الطلبية","Enregistrer la commande modifiée","Save order changes"],["حفظ تعديل الفاتورة","Enregistrer la facture modifiée","Save invoice changes"],["حفظ واستلام البضاعة","Enregistrer et réceptionner","Save and receive"],["حفظ كطلبية معلقة","Mettre en commande en attente","Save as pending order"],["ابحث باسم المورد","Chercher par fournisseur","Search by supplier"],["المرجع","référence","reference"],["أو منتج","ou produit","or product"],["الطلبيات في الانتظار","Commandes en attente","Pending orders"],["استلام","Réception","Receive"],["لا توجد طلبيات معلقة","Aucune commande en attente","No pending orders"],["المسجل","enregistré","recorded"],["الفعلي","réel","actual"],["سبب","motif","reason"],["تأكيد","Confirmer","Confirm"],["الجرد وتصحيح المخزون","Inventaire et correction du stock","Stock count & correction"],["عدّ الكميات الفعلية وتصحيح الفروقات مع حفظ سجل كامل لكل عملية","Comptez le stock réel et corrigez les écarts, avec un journal complet","Count real stock and fix differences, with a full log"],["ابحث بالاسم أو الباركود","Chercher par nom ou code-barres","Search by name or barcode"],["آخر تصحيحات المخزون","Dernières corrections","Latest corrections"],["لا توجد تصحيحات مسجلة بعد","Aucune correction enregistrée","No corrections yet"],["كشف حساب","Relevé de compte","Account statement"],["زبون","Client","Customer"],["تاريخ الإصدار","Date d'édition","Issue date"],["عليه لنا","Nous doit","Owes us"],["له عندنا","Nous lui devons","We owe"],["رصيد دائن له","Solde créditeur","Credit balance"],["دفعنا زيادة","nous avons trop payé","we overpaid"],["الحساب خالص","Compte soldé","Account settled"],["البيان","Libellé","Description"],["عليه","Débit","Debit"],["مبيعات","Ventes","Sales"],["له","Crédit","Credit"],["مشتريات","Achats","Purchases"],["الرصيد","Solde","Balance"],["لا توجد حركات مسجلة","Aucun mouvement enregistré","No transactions yet"],["طباعة كشف الحساب","Imprimer le relevé","Print statement"],["إغلاق الكشف","Fermer le relevé","Close statement"],["لا توجد نتائج مطابقة","Aucun résultat","No results"],["بدون هاتف","Sans téléphone","No phone"],["سقف الدين","Plafond de dette","Debt limit"],["رصيد له","Solde en sa faveur","Credit"],["كشف حساب للطباعة","Relevé à imprimer","Printable statement"],["تعديل البيانات","Modifier les données","Edit details"],["فاتورة شراء لهذا المورد","Facture d'achat de ce fournisseur","Purchase invoice for this supplier"],["تسجيل دفعة","Enregistrer un paiement","Record payment"],["من الزبون","du client","from customer"],["للمورد","au fournisseur","to supplier"],["الطريقة","Mode","Method"],["تسديد الكل","Tout solder","Settle all"],["رصيد دائن للزبون","Solde créditeur du client","Customer credit"],["مدفوع زيادة","trop perçu","overpaid"],["مبلغ مدفوع زيادة للمورد","Montant trop payé au fournisseur","Overpayment to supplier"],["تصفير الرصيد","Remettre le solde à zéro","Reset balance"],["فواتير المشتريات","Factures d'achat","Purchase invoices"],["دفع","Paiement","Payment"],["لا توجد فواتير","Aucune facture","No invoices"],["مسجلة","enregistrée","recorded"],["سجل الدفعات","Journal des paiements","Payment log"],["لا توجد دفعات مسجلة في السجل بعد","Aucun paiement enregistré","No payments recorded yet"],["متابعة الأرصدة","Suivi des soldes","Track balances"],["المدفوعات الجزئية","paiements partiels","partial payments"],["وكشوفات الحساب","et relevés de compte","and statements"],["زبون جديد","Nouveau client","New customer"],["مورد جديد","Nouveau fournisseur","New supplier"],["الزبائن","Clients","Customers"],["الموردون","Fournisseurs","Suppliers"],["مجموع ديون الزبائن","Total des créances clients","Total customer debts"],["مجموع ديون الموردين","Total des dettes fournisseurs","Total supplier debts"],["زبون عليه دين","client(s) endetté(s)","customer(s) in debt"],["إجمالي","Total","Total"],["الموردين","fournisseurs","suppliers"],["حساب خالص","Comptes soldés","Settled accounts"],["تعديل بيانات الزبون","Modifier le client","Edit customer"],["تعديل بيانات المورد","Modifier le fournisseur","Edit supplier"],["إضافة مورد جديد","Ajouter un fournisseur","Add supplier"],["إلغاء","Annuler","Cancel"],["الاسم الكامل","Nom complet","Full name"],["بدون سقف","Sans plafond","No limit"],["حفظ","Enregistrer","Save"],["أو العنوان","ou adresse","or address"],["عليهم دين","endettés","in debt"],["لهم رصيد","avec solde","with balance"],["تتبع المصاريف الشهرية حسب الفئة لحساب صافي الربح بدقة","Suivez les dépenses mensuelles par catégorie pour un bénéfice net précis","Track monthly expenses by category for an accurate net profit"],["إضافة مصروف جديد","Ajouter une dépense","Add expense"],["الوصف","Description","Description"],["فاتورة كهرباء","Facture d'électricité","Electricity bill"],["الفئة","Catégorie","Category"],["الشهر","Mois","Month"],["كل الفئات","Toutes les catégories","All categories"],["لا توجد مصاريف في هذه الفترة","Aucune dépense sur cette période","No expenses in this period"],["تحليل المبيعات","Analyse des ventes","Sales analysis"],["الأرباح","bénéfices","profit"],["المشتريات","achats","purchases"],["والمخزون","et stock","and stock"],["تصدير المبيعات","Exporter les ventes","Export sales"],["اليوم","Aujourd'hui","Today"],["آخر 7 أيام","7 derniers jours","Last 7 days"],["هذا الشهر","Ce mois","This month"],["هذه السنة","Cette année","This year"],["إجمالي المبيعات","Total des ventes","Total sales"],["الربح الإجمالي","Bénéfice brut","Gross profit"],["قبل المصاريف","avant dépenses","before expenses"],["تكلفة البضاعة","Coût des marchandises","Cost of goods"],["صافي الربح","Bénéfice net","Net profit"],["دفعات مسجلة بالفترة","Paiements de la période","Payments in period"],["أكثر المنتجات مبيعاً وربحية","Produits les plus vendus et rentables","Top selling and most profitable"],["المبيعات","Ventes","Sales"],["الربح","Bénéfice","Profit"],["لا توجد مبيعات في هذه الفترة","Aucune vente sur cette période","No sales in this period"],["مخزون حرج أو نافد","Stock critique ou épuisé","Low or out of stock"],["مراجعة","Revoir","Review"],["المخزون سليم","Le stock est suffisant","Stock is fine"],["المبيعات حسب البائع","Ventes par vendeur","Sales by seller"],["بيانات المحل في الفواتير","Données du magasin sur les factures","Shop details on invoices"],["التفضيلات","préférences","preferences"],["تصدير البيانات","export des données","data export"],["وإدارة المحلات المتعددة","et gestion de plusieurs magasins","and multiple shops"],["معلومات المحل في الفاتورة","Informations du magasin sur la facture","Shop details on the invoice"],["حفظ معلومات المحل","Enregistrer les informations","Save shop details"],["تفضيلات الفواتير والتكلفة","Préférences de facturation et de coût","Invoice & cost preferences"],["العملة","Devise","Currency"],["لغة الفاتورة المطبوعة","Langue de la facture imprimée","Printed invoice language"],["فرنسية","Française","French"],["معيار جزائري","norme algérienne","Algerian standard"],["عربية","Arabe","Arabic"],["حساب سعر الشراء عند الاستلام","Calcul du prix d'achat à la réception","Cost price on receiving"],["آخر سعر شراء","Dernier prix d'achat","Last cost price"],["متوسط التكلفة المرجح","Coût moyen pondéré","Weighted average cost"],["حفظ التفضيلات","Enregistrer les préférences","Save preferences"],["إدارة البائعين والتصنيفات","Vendeurs et catégories","Sellers & categories"],["البائعون","Vendeurs","Sellers"],["لا يوجد بائعون مضافون","Aucun vendeur ajouté","No sellers added"],["تصنيف جديد","Nouvelle catégorie","New category"],["مشروبات","Boissons","Drinks"],["لا توجد تصنيفات بعد","Aucune catégorie","No categories yet"],["النسخ الاحتياطي وتصدير البيانات","Sauvegarde et export des données","Backup & data export"],["تنزيل نسخة احتياطية","Télécharger une sauvegarde","Download backup"],["استرجاع من ملف","Restaurer depuis un fichier","Restore from file"],["إظهار النص","Afficher le texte","Show text"],["نسخ النص","Copier le texte","Copy text"],["يظهر نص النسخة الاحتياطية هنا عند الطلب أو الاسترجاع","Le texte de la sauvegarde apparaît ici à la demande ou à la restauration","The backup text appears here when requested or restoring"],["استرجاع من النص","Restaurer depuis le texte","Restore from text"],["تصدير المنتجات","Exporter les produits","Export products"],["تصدير الزبائن والموردين","Exporter clients et fournisseurs","Export customers & suppliers"],["البيانات تُحفظ على الجهاز","Les données sont enregistrées sur l'appareil","Data is saved on the device"],["وتُرسل إلى السحابة حسب إعداد المزامنة في حسابك","et envoyées au cloud selon le réglage de synchronisation de votre compte","and sent to the cloud according to your account's sync setting"],["يُنصح بتنزيل نسخة احتياطية بشكل دوري وحفظها في مكان آمن","Téléchargez régulièrement une sauvegarde et gardez-la en lieu sûr","Download a backup regularly and keep it safe"],["تعديل سريع للمخزون","Ajustement rapide du stock","Quick stock adjustment"],["نوع العملية","Type d'opération","Operation type"],["إضافة للمخزون","Ajout au stock","Add to stock"],["تعبئة","réassort","restock"],["مرتجع","retour","return"],["سحب من المخزون","Retrait du stock","Remove from stock"],["تلف","casse","damage"],["استعمال","usage","use"],["ضبط الكمية الفعلية","Fixer la quantité réelle","Set actual quantity"],["السبب","Motif","Reason"],["جرد سريع","Inventaire rapide","Quick count"],["الوحدة","Unité","Unit"],["حفظ وإضافة للفاتورة","Enregistrer et ajouter à la facture","Save and add to invoice"],["مورد جديد سريع","Nouveau fournisseur rapide","Quick new supplier"],["اسم المورد","Nom du fournisseur","Supplier name"],["حفظ واختيار","Enregistrer et choisir","Save and select"],["ت","T","T"],["مزامنة الآن","Synchroniser","Sync now"],["لدي كود تفعيل","J'ai un code d'activation","I have an activation code"],["سياسة الخصوصية","Politique de confidentialité","Privacy policy"],["الخطط والترقية","Offres et mise à niveau","Plans & upgrade"],["تواصل مع المطور","Contacter le développeur","Contact developer"],["مزامنة","Synchroniser","Sync"],["الكمية المتاحة فقط","Quantité disponible seulement","Only available quantity"],["تم تحميل الملف","Fichier chargé","File loaded"],["اضغط","cliquez sur","press"],["مرتين للتأكيد","deux fois pour confirmer","twice to confirm"],["تعذر قراءة الملف","Lecture du fichier impossible","Could not read the file"],["لم يُعثر على منتج بهذا الباركود","Aucun produit avec ce code-barres","No product with this barcode"],["الكمية غير متوفرة في المخزون","Quantité indisponible en stock","Not enough stock"],["تمت إضافة","Ajouté","Added"],["تأكيد الحذف","Confirmer la suppression","Confirm delete"],["أدخل اسم المنتج","Saisissez le nom du produit","Enter the product name"],["أدخل سعر بيع صحيح","Saisissez un prix de vente valide","Enter a valid sale price"],["هذا الباركود مستعمل لمنتج آخر","Ce code-barres est utilisé par un autre produit","This barcode belongs to another product"],["يوجد منتج بنفس الاسم","Un produit du même nom existe","A product with this name already exists"],["تم تحديث المنتج بنجاح","Produit mis à jour","Product updated"],["تمت إضافة المنتج بنجاح","Produit ajouté","Product added"],["تم حذف المنتج","Produit supprimé","Product deleted"],["إضافة سريعة","Ajout rapide","Quick add"],["سحب سريع","Retrait rapide","Quick removal"],["ضبط يدوي","Réglage manuel","Manual set"],["تم تحديث كمية المخزون","Stock mis à jour","Stock updated"],["أدخل كمية صحيحة","Saisissez une quantité valide","Enter a valid quantity"],["الكمية المتوفرة فقط","Quantité disponible seulement","Only available quantity"],["الكمية غير متوفرة","Quantité indisponible","Quantity not available"],["تأكيد التفريغ","Confirmer le vidage","Confirm empty"],["تمت إضافة الزبون","Client ajouté","Customer added"],["تم حفظ عرض السعر","Devis enregistré","Quote saved"],["اكتب اسم البائع أولاً","Saisissez d'abord le nom du vendeur","Enter the seller name first"],["اختر زبوناً أو اكتب اسمه لتسجيل الدين","Choisissez un client ou saisissez son nom pour enregistrer la dette","Choose or type a customer to record the debt"],["المخزون غير كافٍ للمنتج","Stock insuffisant pour le produit","Not enough stock for"],["تم تحديث الفاتورة","Facture mise à jour","Invoice updated"],["دفعة مع الفاتورة","Paiement avec la facture","Payment with invoice"],["تم إتمام البيع وحفظ الفاتورة","Vente terminée et facture enregistrée","Sale completed and invoice saved"],["أتمم أو أفرغ السلة الحالية أولاً","Terminez ou videz d'abord le panier","Finish or empty the current cart first"],["أدخل مبلغ الدفعة","Saisissez le montant","Enter the payment amount"],["اكتب اسم الزبون لتسجيل الباقي كدين","Saisissez le nom du client pour enregistrer le reste en dette","Enter a customer name to record the rest as debt"],["دفعة على فاتورة","Paiement sur facture","Payment on invoice"],["تسديد من الدين السابق","Règlement d'ancienne dette","Old debt payment"],["تم تسجيل الدفعة بنجاح","Paiement enregistré","Payment recorded"],["تأكيد الحذف وإرجاع المخزون","Confirmer la suppression et la restitution du stock","Confirm delete and restore stock"],["تم الحذف وإرجاع الكميات للمخزون","Supprimé, quantités restituées au stock","Deleted and stock restored"],["أدخل اسم المنتج وسعر البيع","Saisissez le nom et le prix de vente","Enter product name and sale price"],["تمت إضافة المنتج للفاتورة","Produit ajouté à la facture","Product added to invoice"],["أدخل اسم المورد","Saisissez le nom du fournisseur","Enter the supplier name"],["تمت إضافة المورد","Fournisseur ajouté","Supplier added"],["اختر المورد أولاً","Choisissez d'abord le fournisseur","Choose the supplier first"],["أضف منتجاً واحداً على الأقل بكمية صحيحة","Ajoutez au moins un produit avec une quantité valide","Add at least one product with a valid quantity"],["تم تحديث فاتورة الشراء والمخزون","Facture d'achat et stock mis à jour","Purchase and stock updated"],["دفعة مع فاتورة شراء","Paiement avec facture d'achat","Payment with purchase invoice"],["تم حفظ فاتورة الشراء وتحديث المخزون","Achat enregistré et stock mis à jour","Purchase saved and stock updated"],["أضف منتجاً واحداً على الأقل","Ajoutez au moins un produit","Add at least one product"],["تم تحديث الطلبية","Commande mise à jour","Order updated"],["تم حفظ الطلبية في الانتظار","Commande mise en attente","Order saved as pending"],["تأكيد الحذف وإرجاع الكميات","Confirmer la suppression et la restitution","Confirm delete and restore"],["تم حذف فاتورة الشراء","Facture d'achat supprimée","Purchase invoice deleted"],["أدخل مبلغاً صحيحاً","Saisissez un montant valide","Enter a valid amount"],["دفعة على فاتورة شراء","Paiement sur facture d'achat","Payment on purchase invoice"],["تم تسجيل الدفعة للمورد","Paiement au fournisseur enregistré","Supplier payment recorded"],["استلام من طلبية","Réception de commande","Order receipt"],["استلام طلبية","Commande reçue","Order received"],["تم استلام الطلبية وتحويلها لفاتورة شراء","Commande reçue et convertie en facture d'achat","Order received and turned into a purchase invoice"],["تم حذف الطلبية","Commande supprimée","Order deleted"],["اكتب الكمية الفعلية","Saisissez la quantité réelle","Enter the actual quantity"],["جرد","Inventaire","Count"],["تم تصحيح","Corrigé","Corrected"],["أدخل الاسم","Saisissez le nom","Enter the name"],["هذا الاسم مسجل مسبقاً","Ce nom existe déjà","This name already exists"],["تم تحديث البيانات","Données mises à jour","Details updated"],["تمت الإضافة بنجاح","Ajouté avec succès","Added"],["تم الحذف","Supprimé","Deleted"],["تم تسديد","Réglé","Settled"],["تأكيد التصفير","Confirmer la remise à zéro","Confirm reset"],["تم تصفير الرصيد الدائن","Solde créditeur remis à zéro","Credit balance reset"],["تم حذف الدفعة وعكس أثرها على الرصيد","Paiement supprimé et solde ajusté","Payment removed and balance adjusted"],["أدخل وصف المصروف والمبلغ","Saisissez la description et le montant","Enter description and amount"],["تمت إضافة المصروف","Dépense ajoutée","Expense added"],["تم حذف المصروف","Dépense supprimée","Expense deleted"],["تم حفظ معلومات المحل","Informations enregistrées","Shop details saved"],["تم حفظ التفضيلات","Préférences enregistrées","Preferences saved"],["أدخل اسم بائع جديد","Saisissez un nom de vendeur","Enter a new seller name"],["أدخل تصنيفاً جديداً","Saisissez une catégorie","Enter a new category"],["تم تنزيل النسخة الاحتياطية","Sauvegarde téléchargée","Backup downloaded"],["تأكيد الاستبدال","Confirmer le remplacement","Confirm replace"],["تم استرجاع النسخة الاحتياطية بنجاح","Sauvegarde restaurée","Backup restored"],["النص غير صالح أو ملف النسخة تالف","Texte invalide ou sauvegarde endommagée","Invalid text or damaged backup"],["حد التنبيه","Seuil d'alerte","Alert limit"],["تم تصدير المنتجات","Produits exportés","Products exported"],["الرقم","Numéro","Number"],["التكلفة","Coût","Cost"],["تم تصدير المبيعات","Ventes exportées","Sales exported"],["النوع","Type","Type"],["الدين","Dette","Debt"],["رصيد دائن","Créditeur","Credit"],["تم تصدير الزبائن والموردين","Clients et fournisseurs exportés","Customers & suppliers exported"],["أدخل اسم المحل الجديد","Saisissez le nom du nouveau magasin","Enter the new shop name"],["تم إنشاء وفتح محل","Magasin créé et ouvert","Shop created and opened"],["تم تبديل المحل","Magasin changé","Shop switched"],["تأكيد حذف المحل وبياناته","Confirmer la suppression du magasin et de ses données","Confirm deleting the shop and its data"],["تم حذف المحل وبياناته نهائياً","Magasin et données supprimés","Shop and data deleted"],["كود التفعيل غير صحيح","Code d'activation incorrect","Wrong activation code"],["هذا الحساب موقوف","Ce compte est suspendu","This account is suspended"],["وصل هذا الكود إلى عدد الأجهزة المسموح","Ce code a atteint le nombre d'appareils autorisé","This code reached its device limit"],["إضافة جهاز خاصية مدفوعة","un appareil supplémentaire est payant","an extra device is a paid feature"],["أُلغي تفعيل هذا الجهاز","L'activation de cet appareil a été annulée","This device was deactivated"],["أدخل كود التفعيل من جديد","saisissez à nouveau le code","enter the activation code again"],["تجاوزت حد المنتجات","Vous avez dépassé la limite de produits","You passed the product limit"],["لن تُحفظ البيانات في السحابة حتى ترقّي خطتك","les données ne seront pas enregistrées dans le cloud avant la mise à niveau","data will not reach the cloud until you upgrade"],["تصوير الفاتورة خاصية مدفوعة","Le scan de facture est payant","Invoice scanning is a paid feature"],["لم يربط المطور مفتاح API بعد","Le développeur n'a pas encore relié la clé API","The developer has not linked an API key yet"],["مفتاح API غير صالح","Clé API invalide","Invalid API key"],["انتهت عمليات التصوير لهذا الشهر","Les scans de ce mois sont épuisés","This month's scans are used up"],["المزامنة مقفلة لهذا الحساب","La synchronisation est verrouillée pour ce compte","Sync is locked for this account"],["المزامنة يدوية لهذا الحساب","La synchronisation est manuelle pour ce compte","Sync is manual for this account"],["اضغط زر المزامنة","appuyez sur le bouton de synchronisation","press the sync button"],["تحقق من رقم الهاتف وعدد الفواتير","Vérifiez le numéro de téléphone et le nombre de factures","Check the phone number and invoice count"],["تعذرت قراءة الفاتورة","Lecture de la facture impossible","Could not read the invoice"],["جرّب صورة أوضح","essayez une photo plus nette","try a clearer photo"],["الملف أو البيانات أكبر من الحد المسموح","Le fichier ou les données dépassent la limite","The file or data is too large"],["لا يوجد اتصال بالإنترنت","Pas de connexion internet","No internet connection"],["تصوير الفاتورة غير متاح في هذا الحساب","Le scan de facture n'est pas disponible pour ce compte","Invoice scanning is not available for this account"],["تجاوزت حد المنتجات في هذا الحساب","Limite de produits de ce compte dépassée","This account's product limit is exceeded"],["فلن تُحفظ البيانات في السحابة","les données ne seront pas enregistrées dans le cloud","data will not be saved to the cloud"],["حدث خطأ","Une erreur est survenue","Something went wrong"],["غير معروف","inconnue","unknown"],["هاتف","Téléphone","Phone"],["حاسوب","Ordinateur","Computer"],["جهاز","Appareil","Device"],["بدون إنترنت","Sans internet","Offline"],["محفوظ على الجهاز","enregistré sur l'appareil","saved on device"],["تغييرات لم تُزامن","Modifications non synchronisées","Unsynced changes"],["مزامنة يدوية","Synchronisation manuelle","Manual sync"],["محفوظ في السحابة","Enregistré dans le cloud","Saved to cloud"],["لم تكتمل المزامنة","Synchronisation incomplète","Sync incomplete"],["ستعاد","nouvel essai","will retry"],["جارٍ المزامنة","Synchronisation en cours","Syncing"],["تمت المزامنة","Synchronisé","Synced"],["لأي استفسار أو مساعدة","pour toute question ou aide","for any question or help"],["للحصول على كود التفعيل أو لأي استفسار","pour obtenir un code d'activation ou toute question","to get an activation code or ask anything"],["اللقب","Prénom","Last name"],["رقم الهاتف","Numéro de téléphone","Phone number"],["اكتب رسالتك هنا","Écrivez votre message ici","Write your message here"],["إرسال","Envoyer","Send"],["دج","DA","DA"],["الخطط تحتاج إلى الإنترنت أول مرة","Les offres nécessitent internet la première fois","Plans need internet the first time"],["فاتورة شهرياً","factures par mois","invoices per month"],["في السنة","par an","per year"],["عدد تختاره","nombre au choix","custom number"],["إضافة المنتجات حتى","Porter la limite de produits à","Raise product limit to"],["تُدفع مرة واحدة","payé une seule fois","one-time payment"],["طلب قيد المراجعة","Demande en cours d'examen","Request under review"],["المنتجات","Produits","Products"],["من","sur","of"],["تصوير الفواتير","Scan de factures","Invoice scanning"],["متبقية من","restantes sur","left of"],["غير متاح","Indisponible","Not available"],["اشتراكك حتى","abonnement jusqu'au","subscribed until"],["مجاناً دائماً","Toujours gratuit","Always free"],["منتجاً و","produits et","products and"],["فواتير كل شهر","factures chaque mois","invoices every month"],["رقم هاتفك","Votre téléphone","Your phone"],["للتواصل معك","pour vous contacter","to reach you"],["إرسال الطلب إلى المطور","Envoyer la demande au développeur","Send request to developer"],["اختر خطة","Choisissez une offre","Choose a plan"],["اكتب رقم هاتف صحيح","Saisissez un numéro valide","Enter a valid phone number"],["جارٍ الإرسال","Envoi en cours","Sending"],["وصل طلبك إلى المطور","Votre demande est arrivée au développeur","Your request reached the developer"],["سيتصل بك على رقم هاتفك لإتمام الدفع","Il vous appellera pour le paiement","They will call you to complete payment"],["وتُفعَّل الخطة بعد تأكيده","et l'offre sera activée après confirmation","and the plan is activated once confirmed"],["حسناً","D'accord","OK"],["أرسلت رسائل كثيرة اليوم","Vous avez envoyé beaucoup de messages aujourd'hui","You sent many messages today"],["حاول غداً","réessayez demain","try again tomorrow"],["تعذر الإرسال","Envoi impossible","Could not send"],["حاول لاحقاً","réessayez plus tard","try again later"],["وصلت رسالتك","Message reçu","Message delivered"],["سيتصل بك المطور على رقم هاتفك","Le développeur vous appellera","The developer will call you"],["خروج","Quitter","Sign out"],["تفعيل البرنامج","Activer le programme","Activate the app"],["تسجيل الدخول","Connexion","Sign in"],["أدخل كود التفعيل الذي أرسله لك المطور","Saisissez le code d'activation envoyé par le développeur","Enter the activation code the developer sent you"],["الكود نفسه يعمل على هاتفك وحاسوبك","le même code fonctionne sur votre téléphone et votre ordinateur","the same code works on your phone and computer"],["اختر كلمة مرور لهذا الجهاز","Choisissez un mot de passe pour cet appareil","Choose a password for this device"],["على الأقل","au minimum","minimum"],["كلمة المرور","Mot de passe","Password"],["يمكن للمطور رؤية كلمة المرور لمساعدتك عند نسيانها","Le développeur peut voir le mot de passe pour vous aider en cas d'oubli","The developer can see the password to help you if you forget it"],["فلا تستعمل كلمة تستعملها في حساباتك الأخرى","n'utilisez pas un mot de passe de vos autres comptes","so don't reuse one from your other accounts"],["تفعيل","Activer","Activate"],["دخول","Entrer","Sign in"],["الدخول بمسح QR من جهاز مفعّل","Entrer en scannant le QR d'un appareil activé","Sign in by scanning a QR from an active device"],["رجوع","Retour","Back"],["تفعيل بكود","Activer avec un code","Activate with a code"],["أو نسيت كلمة المرور","ou mot de passe oublié","or forgot password"],["تثبيت التطبيق على هذا الجهاز","Installer l'application sur cet appareil","Install the app on this device"],["جارٍ مزامنة البيانات","Synchronisation des données","Syncing data"],["كلمة المرور 4 على الأقل","Mot de passe : 4 caractères minimum","Password needs at least 4 characters"],["جارٍ التفعيل","Activation en cours","Activating"],["كلمة المرور غير صحيحة","Mot de passe incorrect","Wrong password"],["المرتجعات","Retours","Returns"],["التخفيضات","Promotions","Discounts"],["إرجاع سلعة إلى المخزون","Remettre un article en stock","Return an item to stock"],["الزبون أو السبب","Client ou motif","Customer or reason"],["يزيد المخزون فقط","augmente seulement le stock","only increases stock"],["ولا يغيّر الفواتير أو الديون","sans modifier les factures ni les dettes","without changing invoices or debts"],["سجل المرتجعات","Journal des retours","Returns log"],["لا يوجد","Aucun","None"],["تخفيض على منتج","Remise sur un produit","Discount a product"],["نسبة التخفيض","Taux de remise","Discount percent"],["تطبيق","Appliquer","Apply"],["التخفيضات الحالية","Remises en cours","Current discounts"],["أقل من سعر الشراء","sous le prix d'achat","below cost"],["إيداع المنتجات من فاتورة المورد","Saisir les produits depuis la facture fournisseur","Add products from a supplier invoice"],["موجود","Existant","Existing"],["تُضاف الكمية إليه","la quantité s'ajoute à lui","quantity is added to it"],["صوّر الفاتورة أو اختر صورة","Photographiez la facture ou choisissez une image","Photograph the invoice or pick an image"],["فتُستخرج المنتجات دون كتابتها","les produits sont extraits sans les saisir","products are extracted without typing"],["المتبقي هذا الشهر","Restant ce mois","Left this month"],["قراءة الفاتورة تحتاج إلى الإنترنت","La lecture de facture nécessite internet","Reading an invoice needs internet"],["هذه الفاتورة صُوّرت من قبل","Cette facture a déjà été scannée","This invoice was scanned before"],["قراءتها مجدداً قد تكرر الكميات","la relire peut doubler les quantités","reading it again may double the quantities"],["متابعة","Continuer","Continue"],["جارٍ قراءة الفاتورة","Lecture de la facture","Reading the invoice"],["قد تستغرق دقيقة","peut prendre une minute","may take a minute"],["راجع المنتجات قبل الإضافة","Vérifiez les produits avant d'ajouter","Review the products before adding"],["تعذر فتح الملف","Ouverture du fichier impossible","Could not open the file"],["وصلت إلى حد","Limite atteinte de","You reached the limit of"],["منتجاً","produits","products"],["غير متاح في هذا الحساب","non disponible pour ce compte","not available for this account"],["اختر المنتج والكمية","Choisissez le produit et la quantité","Choose product and quantity"],["تمت الإضافة للمخزون","Ajouté au stock","Added to stock"],["اختر المنتج ونسبة بين 1 و","Choisissez le produit et un taux entre 1 et","Choose a product and a percent between 1 and"],["اكتب سعر البيع للمنتجات الجديدة","Saisissez le prix de vente des nouveaux produits","Enter sale price for new products"],["إدارة المخزون والمبيعات والمشتريات والديون","Gestion du stock, des ventes, des achats et des dettes","Stock, sales, purchases and debts"],["برنامج عربي متكامل لتسيير المحلات التجارية","Logiciel complet de gestion de commerce","Complete shop management software"],["نقطة البيع والفواتير","Caisse et factures","Point of sale and invoices"],["إدارة المخزون والتنبيهات","Stock et alertes","Stock and alerts"],["الزبائن والديون والمدفوعات الجزئية","Clients, dettes et paiements partiels","Customers, debts and partial payments"],["الموردون وفواتير الشراء","Fournisseurs et factures d'achat","Suppliers and purchase invoices"],["المصاريف والأرباح والتقارير","Dépenses, bénéfices et rapports","Expenses, profits and reports"],["الدعم الفني","Support technique","Technical support"],["احتياطي","Réserve","Reserve"],["صورة المنتج","Photo du produit","Product photo"],["صوّر","Photographier","Take photo"],["وجّه الكاميرا نحو الرمز","Pointez la caméra vers le code","Point the camera at the code"],["قراءة من صورة","Lire depuis une image","Read from an image"],["حدد سعر البيع أولاً للمنتج","Fixez d'abord le prix de vente du produit","Set the sale price first for"],["لا توجد كمية للتحويل","Aucune quantité à transférer","No quantity to transfer"],["تحويل إلى مخزون البيع","Transfert vers le stock de vente","Transfer to sales stock"],["تم تحويل","Transféré","Transferred"],["منتج إلى مخزون البيع","produit(s) vers le stock de vente","product(s) to sales stock"],["تحويل إلى المخزون الاحتياطي","Transfert vers le stock de réserve","Move to reserve stock"],["تحويل","Transférer","Transfer"],["المخزون الاحتياطي فارغ","Le stock de réserve est vide","Reserve stock is empty"],["أضف سلعة","Ajoutez un article","Add an item"],["ولن تظهر في البيع حتى تحوّلها","il n'apparaîtra pas en vente avant transfert","it won't show in sales until transferred"],["تحديد","Sélectionner","Select"],["موجود في البيع","Existe en vente","Also on sale"],["المخزون الاحتياطي","Stock de réserve","Reserve stock"],["مخزن ثانٍ لا يظهر في البيع","Un second dépôt invisible à la vente","A second store hidden from sales"],["وتحوّل منه بضغطة زر","transférez d'un seul clic","transfer with one tap"],["سلعة احتياطية","Article de réserve","Reserve item"],["مسح باركود","Scanner un code-barres","Scan barcode"],["قيمة البيع","Valeur de vente","Sale value"],["عدد السلع","Nombre d'articles","Items"],["وحدة","unités","units"],["دخل هذا الشهر","Entré ce mois","In this month"],["خرج هذا الشهر","Sorti ce mois","Out this month"],["ربح متوقع","Bénéfice attendu","Expected profit"],["ناقصة في البيع ومتوفرة في الاحتياطي","Manquants en vente et disponibles en réserve","Low on sale but available in reserve"],["تحويل الكل","Tout transférer","Transfer all"],["في البيع","En vente","On sale"],["في الاحتياطي","En réserve","In reserve"],["تعديل سلعة احتياطية","Modifier l'article de réserve","Edit reserve item"],["إضافة سلعة احتياطية","Ajouter à la réserve","Add to reserve"],["الكمية الداخلة","Quantité entrante","Incoming quantity"],["تحديد الكل","Tout sélectionner","Select all"],["تحويل المحدد إلى البيع","Transférer la sélection vers la vente","Transfer selected to sales"],["آخر حركات الاحتياطي","Derniers mouvements de réserve","Latest reserve movements"],["السجل الكامل","Journal complet","Full history"],["لا توجد حركات بعد","Aucun mouvement","No movements yet"],["دخول للمخزون","Entrée en stock","Stock in"],["خروج من المخزون","Sortie de stock","Stock out"],["حذف منتج","Produit supprimé","Product removed"],["تغيير سعر البيع","Prix de vente modifié","Sale price changed"],["تغيير سعر الشراء","Prix d'achat modifié","Cost price changed"],["سلعة احتياطية جديدة","Nouvel article de réserve","New reserve item"],["دخول للاحتياطي","Entrée en réserve","Reserve in"],["خروج من الاحتياطي","Sortie de réserve","Reserve out"],["حذف من الاحتياطي","Retiré de la réserve","Removed from reserve"],["حذف فاتورة بيع","Facture de vente supprimée","Sales invoice deleted"],["حذف فاتورة شراء","Facture d'achat supprimée","Purchase invoice deleted"],["مصروف","Dépense","Expense"],["حذف مصروف","Dépense supprimée","Expense deleted"],["حذف دفعة","Paiement supprimé","Payment deleted"],["مخزون البيع","Stock de vente","Sales stock"],["الاحتياطي","Réserve","Reserve"],["الدفعات","Paiements","Payments"],["لا توجد عمليات","Aucune opération","No operations"],["عرض المزيد","Afficher plus","Show more"],["سجل العمليات","Historique","History"],["كل ما دخل وخرج وتغيّر","Tout ce qui est entré, sorti et modifié","Everything that came in, went out or changed"],["ولا يمكن مسحه","ineffaçable","cannot be erased"],["ابحث باسم المنتج أو الزبون أو البائع","Chercher par produit, client ou vendeur","Search by product, customer or seller"],["عدد الفواتير","Nombre de factures","Invoices"],["الفاتورة","Facture","Invoice"],["التوقيت","Heure","Time"],["القيمة","Valeur","Value"],["الحالة","État","Status"],["معدّلة","modifiée","edited"],["كل الفواتير","Toutes les factures","All invoices"],["أيام","jours","days"],["المشتري أو البائع أو رقم الفاتورة","Acheteur, vendeur ou n° de facture","Buyer, seller or invoice no."],["كل البائعين","Tous les vendeurs","All sellers"],["الأحدث أولاً","Plus récentes","Newest first"],["الأعلى قيمة","Valeur la plus élevée","Highest value"],["وصل طلبية","Bon de commande","Purchase order"],["إرسال واتساب","Envoyer par WhatsApp","Send on WhatsApp"],["بالفرنسية","En français","In French"],["بالعربية","En arabe","In Arabic"],["حضّر طلبيتك للمورد","Préparez la commande au fournisseur","Prepare your supplier order"],["اطبعها أو أرسلها","imprimez-la ou envoyez-la","print or send it"],["ثم استلمها في المخزون","puis réceptionnez-la en stock","then receive it into stock"],["طلبية جديدة","Nouvelle commande","New order"],["من المنتجات الناقصة","Depuis les produits manquants","From low-stock products"],["تعديل الطلبية","Modifier la commande","Edit order"],["اختر أو اكتب اسم المورد","Choisissez ou saisissez le fournisseur","Choose or type the supplier"],["أضف المنتجات المطلوبة","Ajoutez les produits demandés","Add the requested products"],["حفظ الطلبية","Enregistrer la commande","Save order"],["الطلبيات","Commandes","Orders"],["لا توجد طلبيات","Aucune commande","No orders"],["يوجد تحديث جديد","Nouvelle mise à jour disponible","New update available"],["الإصدار","Version","Version"],["اضغط لتنزيله","appuyez pour télécharger","tap to download"],["جارٍ التحميل","Chargement","Loading"],["المطور","Développeur","Developer"],["أنت","Vous","You"],["اكتب رسالتك للمطور","Écrivez au développeur","Write to the developer"],["مشكلة","un problème","a problem"],["استفسار","une question","a question"],["أو طلب ترقية","ou une demande de mise à niveau","or an upgrade request"],["المحادثة مع المطور","Messagerie développeur","Developer chat"],["المحادثة داخل التطبيق متاحة بعد إدخال كود التفعيل","La messagerie est disponible après activation","Chat is available after activation"],["أرسل رسالة","Envoyer un message","Send a message"],["يصلك الرد هنا مع إشعار","La réponse arrive ici avec une notification","Replies arrive here with a notification"],["تحديث","Actualiser","Refresh"],["طلب ترقية","Demander une mise à niveau","Request upgrade"],["اكتب رسالتك","Écrivez votre message","Write your message"],["التحديثات","Mises à jour","Updates"],["إصدارك الحالي","Votre version","Your version"],["فحص التحديثات","Rechercher des mises à jour","Check for updates"],["المثبّت","installée","installed"],["جديد","nouvelle","new"],["تنزيل للهاتف","Télécharger pour téléphone","Download for phone"],["تنزيل للحاسوب","Télécharger pour ordinateur","Download for computer"],["لا توجد إصدارات منشورة بعد","Aucune version publiée","No releases yet"],["وصلك رد من المطور","Réponse du développeur","The developer replied"],["الربط متاح بعد تفعيل البرنامج","La liaison est disponible après activation","Linking is available after activation"],["جارٍ تحضير الرمز","Préparation du code","Preparing the code"],["ربط الهاتف","Lier le téléphone","Link phone"],["في الهاتف","Sur le téléphone","On the phone"],["افتح التطبيق واضغط","ouvrez l'application et appuyez sur","open the app and press"],["الدخول بمسح","Entrer en scannant","Sign in by scanning"],["ثم وجّه الكاميرا إلى هذا الرمز","puis visez ce code avec la caméra","then point the camera at this code"],["صالح لمرة واحدة ولمدة","Valable une seule fois pendant","One-time code, valid for"],["لا تشاركه مع أحد","ne le partagez avec personne","don't share it"],["فلن تنتقل البيانات إلى الهاتف","les données ne passeront pas au téléphone","data will not move to the phone"],["هذا ليس رمز ربط من البرنامج","Ce n'est pas un code de liaison du programme","This is not a linking code from the app"],["جارٍ الربط","Liaison en cours","Linking"],["ربط الهاتف بـ","Lier le téléphone par","Link phone with"],["مسح","Scanner","Scan"],["تحويل إلى الاحتياطي","Transfert vers la réserve","Move to reserve"],["تم التحويل إلى الاحتياطي","Transféré vers la réserve","Moved to reserve"],["السلعة موجودة","L'article existe","Item exists"],["فأضيفت الكمية إليها","quantité ajoutée","quantity added to it"],["إدخال سلعة","Entrée d'article","Item intake"],["حدد المنتجات أولاً","Sélectionnez d'abord des produits","Select products first"],["العملية","Opération","Operation"],["بواسطة","Par","By"],["لا توجد منتجات ناقصة","Aucun produit manquant","No low-stock products"],["تم حفظ الطلبية","Commande enregistrée","Order saved"],["تنبيه","Attention","Note"],["حدد سعر البيع للمنتجات الجديدة","fixez le prix de vente des nouveaux produits","set the sale price of the new products"],["تعذر فتح الصورة","Ouverture de l'image impossible","Could not open the image"],["داخل حساب","Dans le compte","Inside account"],["حفظ في حساب الزبون","Enregistrer dans le compte client","Save to customer account"],["لا توجد تعديلات","Aucune modification","No changes"],["لم تحفظ التعديلات","Modifications non enregistrées","Unsaved changes"],["حُفظ","Enregistré","Saved"],["وسيصل إلى الزبون عند مزامنته","le client le recevra à sa synchronisation","the customer gets it on next sync"],["الوضع الليلي","Mode sombre","Dark mode"],["اللغة","Langue","Language"]];
+/* ===== اللغات: تُترجم نصوص الواجهة عند ظهورها، وبيانات المحل تبقى كما كُتبت ===== */
+let LANG = 'ar';
+try { LANG = localStorage.getItem('shop-lang') || 'ar'; } catch {}
+const AR = /[\u0621-\u064A]/;
+let trMap = null, trRe = null;
+if (LANG !== 'ar') {
+  const col = LANG === 'fr' ? 0 : 1;
+  trMap = new Map(I18N.map(r => [r[0], r[col + 1]]));
+  const keys = [...trMap.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  trRe = new RegExp('(?<![\\u0621-\\u064A])(?:' + keys.join('|') + ')(?![\\u0621-\\u064A])', 'g');
+}
+const tr = s => !trRe || !AR.test(s) ? s : s.replace(trRe, m => trMap.get(m) ?? m).replace(/،/g, ',').replace(/؟/g, '?');
+const skip = el => !el || el.closest('bdi,textarea,script,style,[data-noi18n]') || (el.closest('.paper') && !el.closest('.noprint'));
+function trNode(n) {
+  if (n.nodeType === 3) {
+    if (!AR.test(n.data) || skip(n.parentElement)) return;
+    const o = n.parentElement;
+    /* الخيار بلا value يأخذ قيمته من نصه، فنثبتها قبل الترجمة */
+    if (o.tagName === 'OPTION' && !o.hasAttribute('value')) o.setAttribute('value', o.textContent);
+    const t = tr(n.data); if (t !== n.data) n.data = t;
+    return;
+  }
+  if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.tagName)) return;
+  for (const a of ['placeholder', 'title', 'aria-label']) { const v = n.getAttribute(a); if (v && AR.test(v) && !n.closest('[data-noi18n]')) n.setAttribute(a, tr(v)); }
+  n.childNodes.forEach(trNode);
+}
+if (trRe) {
+  document.documentElement.lang = LANG; document.documentElement.dir = 'ltr';
+  new MutationObserver(list => list.forEach(m => m.type === 'childList' ? m.addedNodes.forEach(trNode) : trNode(m.target)))
+    .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder', 'title'] });
+  trNode(document.body);
+  document.title = 'Tasyir';
+  const ask = window.confirm.bind(window); window.confirm = t => ask(tr(t));
+}
+function nextLang() {
+  try { localStorage.setItem('shop-lang', { ar: 'fr', fr: 'en', en: 'ar' }[LANG]); } catch {}
+  location.reload();
+}
+/* ===== المظهر: الوضع الليلي وتأثيرات مستوحاة من React Bits (مكتوبة بجافاسكربت عادي) ===== */
+function setTheme(t) { document.documentElement.dataset.theme = t; try { localStorage.setItem('shop-theme', t); } catch {} document.querySelectorAll('[data-a="theme"]').forEach(b => b.textContent = t ? '☀️' : '🌙'); }
+const uiButtons = () => `<button type="button" class="icon-btn" data-a="theme" title="الوضع الليلي">${document.documentElement.dataset.theme ? '☀️' : '🌙'}</button><button type="button" class="icon-btn" data-a="lang" title="اللغة">🌐 <span data-noi18n>${LANG.toUpperCase()}</span></button>`;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el) {
+  const end = parseFloat(el.textContent.replace(/,/g, '')); if (!Number.isFinite(end) || !end) return;
+  const final = el.textContent, t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = k < 1 ? Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-US') : final; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function effects(newPage) {
+  document.querySelector('.brand span')?.classList.add('shiny');
+  if (calm || !newPage) return;
+  const v = $('v');
+  v.querySelectorAll('.ph h1').forEach(h => { h.innerHTML = tr(h.textContent).split(' ').map((w, i) => `<span class="split" style="animation-delay:${i * 90}ms">${esc(w)}</span>`).join(' '); });
+  [...v.querySelectorAll('.st,.card,.r,.strip')].slice(0, 30).forEach((el, i) => { el.classList.add('rise'); el.style.animationDelay = Math.min(i * 35, 450) + 'ms'; });
+  v.querySelectorAll('.st strong .num, .st strong:not(:has(*))').forEach(countUp);
+}
+addEventListener('pointermove', e => {
+  const c = e.target.closest?.('.st,.card'); if (!c) return;
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+}, { passive: true });
+addEventListener('click', e => {
+  if (calm || !e.clientX || !e.target.closest?.('button')) return;
+  const s = document.createElement('div'); s.className = 'spark'; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+  s.innerHTML = Array.from({ length: 8 }, (_, i) => `<i style="--a:${i * 45}deg"></i>`).join('');
+  document.body.appendChild(s); setTimeout(() => s.remove(), 500);
+}, true);
+/* ===== الإصدار 2.0 ===== */
+const APP_VERSION = 6, APP_NAME = '2.0';
+const SUPPORT = window.__SUPPORT || null;
+const nowStr = ts => { const d = new Date(ts); return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB'); };
+const idTime = id => { const t = parseInt(String(id).slice(0, 8), 36); return t > 1.6e12 && t < 4e12 ? t : 0; };
+/* توحيد الأسماء حتى لا يتكرر المنتج: همزات، تاء مربوطة، تشكيل، مسافات، أرقام */
+const normName = s => String(s || '').toLowerCase().normalize('NFKD')
+  .replace(/[\u0300-\u036f\u064B-\u0655\u0670\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+  .replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c))
+  .replace(/(\d)\s*(?=\D)/g, '$1 ').replace(/(\D)\s*(?=\d)/g, '$1 ')
+  .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const findSame = (list, x) => (x.code && list.find(p => p.code === x.code)) || list.find(p => normName(p.name) === normName(x.name));
+
+/* ----- السجل: يُبنى من الفرق بين حالتين، ولا يوجد أي زر لحذفه ----- */
+let snap = null, why = '';
+function takeSnap() {
+  const pick = a => new Map((a || []).map(x => [x.id, { ...x, lines: undefined, sig: x.lines ? JSON.stringify(x.lines) : '' }]));
+  snap = { products: pick(D.products), reserve: pick(D.reserve), sales: pick(D.sales), purchases: pick(D.purchases),
+    expenses: pick(D.expenses), payments: pick(D.payments), history: (D.history || []).slice() };
+}
+function logH(t, n, extra = {}) {
+  D.history.push({ id: uid(), ts: Date.now(), t, n: n || '', by: SUPPORT ? 'الدعم الفني' : (D.seller || ''), ...extra });
+}
+function diffLog() {
+  if (!snap) return;
+  const ids = new Set(D.history.map(h => h.id));
+  const lost = snap.history.filter(h => !ids.has(h.id));
+  if (lost.length) D.history = [...D.history, ...lost].sort((a, b) => a.ts - b.ts);
+  const each = (key, added, changed, removed) => {
+    const now = new Map(D[key].map(x => [x.id, x]));
+    now.forEach((x, id) => { const o = snap[key].get(id); if (!o) added?.(x); else changed?.(o, x); });
+    snap[key].forEach((o, id) => { if (!now.has(id)) removed?.(o); });
+  };
+  const stock = (key, pre) => each(key,
+    p => logH(pre + 'add', p.name, { q: p.qty, to: p.qty, v: round2(p.qty * p.cost), why }),
+    (o, p) => {
+      const d = round3(p.qty - o.qty);
+      if (d) logH(pre + (d > 0 ? 'in' : 'out'), p.name, { q: d, from: o.qty, to: p.qty, v: round2(Math.abs(d) * p.cost), why });
+      if (round2(o.price) !== round2(p.price)) logH(pre + 'price', p.name, { from: o.price, to: p.price });
+      if (round2(o.cost) !== round2(p.cost)) logH(pre + 'cost', p.name, { from: o.cost, to: p.cost });
+    },
+    o => logH(pre + 'del', o.name, { q: -o.qty, v: round2(o.qty * o.cost), why }));
+  stock('products', 'p_'); stock('reserve', 'r_');
+  const no = x => '#' + String(x.no).padStart(4, '0');
+  each('sales',
+    s => logH('sale', s.name, { ref: no(s), v: s.total }),
+    (o, s) => { if (o.total !== s.total || o.sig !== JSON.stringify(s.lines) || o.name !== s.name) { s.editedAt = Date.now(); logH('sale_edit', s.name, { ref: no(s), from: o.total, to: s.total }); } },
+    o => logH('sale_del', o.name, { ref: no(o), v: o.total }));
+  each('purchases', p => logH('buy', p.sname, { ref: no(p), v: p.total }),
+    (o, p) => { if (o.total !== p.total || o.sig !== JSON.stringify(p.lines)) logH('buy_edit', p.sname, { ref: no(p), from: o.total, to: p.total }); },
+    o => logH('buy_del', o.sname, { ref: no(o), v: o.total }));
+  each('expenses', e => logH('expense', e.cat, { v: e.amount }), null, o => logH('expense_del', o.cat, { v: o.amount }));
+  each('payments', p => logH('pay', p.partyName, { v: p.amount }), null, o => logH('pay_del', o.partyName, { v: o.amount }));
+}
+const baseMigrate = migrateAndFix;
+migrateAndFix = function () {
+  baseMigrate();
+  ['reserve', 'history', 'scans'].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; });
+  D.reserve.forEach(p => { if (!p.id) p.id = uid(); p.name = String(p.name || '').trim(); p.code = String(p.code || '').trim(); p.unit = p.unit || 'قطعة'; p.qty = round3(p.qty); p.cost = round2(p.cost); p.price = round2(p.price); p.min = round3(p.min); });
+  D.sales.forEach(s => { if (!s.at) s.at = idTime(s.id) || Date.parse(s.date) || Date.now(); });
+};
+const baseSave = save;
+save = function () { applyPending(); baseMigrate(); ['reserve', 'history', 'scans'].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; }); diffLog(); baseSave(); takeSnap(); why = ''; };
+const baseLoad = loadStore;
+loadStore = function (k) { baseLoad(k); takeSnap(); };
+
+/* ----- صور المنتجات: تُحفظ في IndexedDB وتُزامن منفصلة ----- */
+const imgs = new Map();
+let idb = null;
+const idbOpen = () => new Promise(ok => {
+  if (SUPPORT || !window.indexedDB) return ok(null);
+  const r = indexedDB.open('tasyir-img', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('i');
+  r.onsuccess = () => ok(r.result); r.onerror = () => ok(null);
+});
+idbOpen().then(db => {
+  idb = db; if (!db) return;
+  const c = db.transaction('i').objectStore('i').openCursor();
+  c.onsuccess = () => { const x = c.result; if (x) { imgs.set(x.key, x.value); x.continue(); } else if (imgs.size && gate.style.display === 'none') render(); };
+});
+if (SUPPORT) (SUPPORT.images || []).forEach(x => imgs.set(x.id, x.data));
+function imgPut(id, data) { imgs.set(id, data); if (idb) idb.transaction('i', 'readwrite').objectStore('i').put(data, id); }
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  for (const [size, q] of [[360, .72], [300, .6], [220, .55]]) {
+    const s = Math.min(1, size / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bmp.width * s)); c.height = Math.max(1, Math.round(bmp.height * s));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+    const out = c.toDataURL('image/jpeg', q);
+    if (out.length < 80000) return out;
+  }
+  throw Error('big');
+}
+async function syncImages(me) {
+  if (SUPPORT) return;
+  const used = [...new Set([...D.products, ...(D.reserve || [])].map(p => p.img).filter(Boolean))];
+  const key = 'shop-imgup-' + me.u, up = new Set(rd(key, []));
+  try {
+    const missing = used.filter(id => !imgs.has(id));
+    for (let i = 0; i < missing.length; i += 40) {
+      const r = await api({ action: 'imgGet', token: me.token, ids: missing.slice(i, i + 40) });
+      r.images.forEach(x => { imgPut(x.id, x.data); up.add(x.id); });
+      if (r.images.length) needRender = true;
+    }
+    for (const id of used) if (imgs.has(id) && !up.has(id)) { await api({ action: 'imgPut', token: me.token, id, data: imgs.get(id) }); up.add(id); }
+  } catch {}
+  wr(key, [...up]);
+}
+const thumb = (p, cls = 'thumb') => p.img && imgs.has(p.img) ? `<img class="${cls}" alt="" src="${imgs.get(p.img)}" data-a="zoomImg" data-i="${p.img}">` : `<span class="${cls} none">📦</span>`;
+const withThumbs = (html, list, mark) => html.split(mark).map((part, i) => i && list[i - 1] ? thumb(list[i - 1]) + mark + part : (i ? mark + part : part)).join('');
+const baseRows = renderProductRowsHtml;
+renderProductRowsHtml = () => withThumbs(baseRows(), filteredProducts(), '<b class="nm">').replace(/(<button type="button" class="xs ok" data-a="openAdj" data-i="([^"]*)")/g, (m, a, id) => `<button type="button" class="xs" data-a="toReserve" data-i="${id}">⇄ احتياطي</button>` + m);
+const baseSellRows = renderSellListHtml;
+renderSellListHtml = () => withThumbs(baseSellRows(), sellFilteredProducts(), '<div class="r-main">');
+
+/* صورة المنتج في نماذج الإضافة */
+let pending = { img: '', name: '', id: null, form: '' };
+function applyPending() {
+  if (!pending.name) return;
+  const list = pending.form === 'r' ? D.reserve : D.products;
+  const p = pending.id ? list.find(x => x.id === pending.id) : list.find(x => x.name === pending.name);
+  if (p && pending.img) p.img = pending.img === 'none' ? '' : pending.img;
+  if (p) pending = { img: '', name: '', id: null, form: '' };
+}
+const imgField = cur => `<div class="fld imgf"><span>صورة المنتج</span><div class="acts"><span id="imgPrev">${cur && imgs.has(cur) ? `<img class="thumb big" src="${imgs.get(cur)}" alt="">` : '<span class="thumb big none">📷</span>'}</span><label class="filebtn">اختر / صوّر<input type="file" accept="image/*" id="pimg" hidden></label>${cur ? btn('حذف الصورة', 'dropImg', '', 'xs') : ''}</div></div>`;
+const scanBtn = target => btn('📷 مسح', 'scanInto', target, 'sm');
+
+/* ----- قارئ الباركود وQR: محلي بالكامل ----- */
+let scanner = null;
+function beep() { try { const a = new AudioContext(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 1200; o.start(); o.stop(a.currentTime + .08); setTimeout(() => a.close(), 300); } catch {} }
+function decodeCanvas(c) {
+  try {
+    const bin = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c)));
+    const r = new ZXing.MultiFormatReader();
+    return r.decode(bin, new Map([[ZXing.DecodeHintType.TRY_HARDER, true]])).getText();
+  } catch { return ''; }
+}
+function closeScanner() {
+  if (!scanner) return;
+  clearTimeout(scanner.timer); scanner.stream?.getTracks().forEach(t => t.stop()); scanner.el.remove(); scanner = null;
+}
+async function openScanner(onCode, keep) {
+  closeScanner();
+  const el = document.createElement('div'); el.id = 'scan';
+  el.innerHTML = `<div class="scanbox"><video playsinline muted></video><i></i></div><p id="scanMsg">وجّه الكاميرا نحو الرمز</p><div class="acts"><label class="filebtn">قراءة من صورة<input type="file" accept="image/*" hidden></label><button type="button" data-a="closeScan">✖ إغلاق</button></div>`;
+  document.body.appendChild(el);
+  const me = scanner = { el, last: '', at: 0 };
+  const hit = code => {
+    if (!code || scanner !== me) return;
+    if (code === me.last && Date.now() - me.at < 2500) return;
+    me.last = code; me.at = Date.now(); beep();
+    if (!keep) closeScanner();
+    onCode(code);
+  };
+  el.querySelector('input').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const bmp = await createImageBitmap(f); let code = '';
+    for (const max of [1600, 1000, 600]) {
+      const s = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+      c.width = bmp.width * s; c.height = bmp.height * s; c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      if ((code = decodeCanvas(c))) break;
+    }
+    e.target.value = '';
+    if (code) { me.last = ''; hit(code); } else say('لم أتمكن من قراءة الرمز من الصورة', 'err');
+  };
+  try {
+    me.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } });
+    if (scanner !== me) return me.stream.getTracks().forEach(t => t.stop());
+  } catch { const m = el.querySelector('#scanMsg'); if (m) m.textContent = 'تعذر فتح الكاميرا. اسمح بها من الإعدادات أو استعمل «قراءة من صورة»'; return; }
+  const v = el.querySelector('video'); v.srcObject = me.stream; v.play().catch(() => {});
+  const canvas = document.createElement('canvas'), g = canvas.getContext('2d', { willReadFrequently: true });
+  let turn = 0;
+  const tick = () => {
+    if (scanner !== me) return;
+    if (v.videoWidth) {
+      const w = v.videoWidth, h = v.videoHeight, f = turn++ % 2 ? 1 : .7;
+      canvas.width = w * f; canvas.height = h * f;
+      g.drawImage(v, (w - w * f) / 2, (h - h * f) / 2, w * f, h * f, 0, 0, canvas.width, canvas.height);
+      hit(decodeCanvas(canvas));
+    }
+    me.timer = setTimeout(tick, 160);
+  };
+  tick();
+}
+function addToCart(code) {
+  const p = D.products.find(x => x.code === code);
+  if (!p) return say('لم يُعثر على منتج بهذا الباركود', 'err');
+  const line = cart.find(l => l.id === p.id);
+  if ((line ? line.qty : 0) + 1 > availForSell(p)) return say('الكمية غير متوفرة في المخزون', 'err');
+  if (line) line.qty = round3(line.qty + 1);
+  else cart.push({ id: p.id, name: p.name, unit: p.unit, price: p.price, cost: p.cost, qty: 1 });
+  render(); say('تمت إضافة: ' + p.name, 'ok');
+}
+const SCAN = {
+  sell: () => openScanner(addToCart, true),
+  products: () => openScanner(code => {
+    const p = D.products.find(x => x.code === code);
+    if (p) { prodSearch = code; render(); openAdjModal(p.id); return; }
+    const r = D.reserve.find(x => x.code === code);
+    if (r) { say('موجود في المخزون الاحتياطي'); rsvSearch = code; return goTab('reserve'); }
+    editProdId = null; prodFormOpen = true; render(); $('p_code').value = code; say('منتج جديد: أكمل بياناته');
+  }),
+  reserve: () => openScanner(code => {
+    if (D.reserve.some(x => x.code === code)) { rsvSearch = code; rsvForm = false; return render(); }
+    rsvForm = true; rsvEdit = null; render(); $('r_code').value = code;
+    const p = D.products.find(x => x.code === code);
+    if (p) { $('r_name').value = p.name; $('r_cost').value = p.cost; $('r_price').value = p.price; }
+    say('منتج جديد: أكمل بياناته');
+  }),
+  buy: () => openScanner(code => {
+    const p = D.products.find(x => x.code === code);
+    if (!p) return say('لم يُعثر على منتج بهذا الباركود', 'err');
+    const l = buyDraft.lines.find(x => x.id === p.id);
+    if (l) l.qty = round3(l.qty + 1); else buyDraft.lines.push({ id: p.id, name: p.name, unit: p.unit, qty: 1, cost: p.cost || 0 });
+    render();
+  }, true),
+};
+
+/* ----- المخزون الاحتياطي ----- */
+let rsvSearch = '', rsvForm = false, rsvEdit = null;
+const rsvSel = new Map();
+function moveToSale(items) {
+  let fresh = 0;
+  for (const [id] of items) { const r = D.reserve.find(x => x.id === id); if (r && !findSame(D.products, r)) { fresh++; if (!(r.price > 0)) return say('حدد سعر البيع أولاً للمنتج: ' + r.name, 'err'); } }
+  if (fresh && D.products.length + fresh > limit()) return say(`وصلت إلى حد ${limit()} منتجاً`, 'err');
+  let n = 0;
+  for (const [id, want] of items) {
+    const r = D.reserve.find(x => x.id === id); if (!r) continue;
+    const q = round3(Math.min(r.qty, want ?? r.qty)); if (!(q > 0)) continue;
+    let p = findSame(D.products, r);
+    if (!p) { p = { id: uid(), name: r.name, code: r.code, cat: r.cat || '', unit: r.unit, cost: r.cost, price: r.price, qty: 0, min: r.min || 0, supplier: r.supplier || '', img: r.img || '', notes: '' }; D.products.push(p); }
+    else { applyProductCostOnBuy(p, q, r.cost); if (!p.img && r.img) p.img = r.img; }
+    p.qty = round3(p.qty + q); r.qty = round3(r.qty - q); n++;
+  }
+  if (!n) return say('لا توجد كمية للتحويل', 'err');
+  rsvSel.clear(); why = 'تحويل إلى مخزون البيع'; save(); render(); say(`تم تحويل ${n} منتج إلى مخزون البيع`, 'ok');
+}
+function openToReserve(pid) {
+  const p = D.products.find(x => x.id === pid); if (!p) return;
+  openModal(`<div class="modal"><div class="modal-hd"><h2>⇄ تحويل إلى المخزون الاحتياطي</h2>${btn('✕', 'closeModal', '', 'ghost sm')}</div>
+<p><b><bdi>${esc(p.name)}</bdi></b> — الكمية الحالية: <b>${fmtQty(p.qty)}</b></p>
+<label class="fld">الكمية<input id="trQty" type="number" step="any" min="0" value="${Math.max(0, p.qty)}"></label>
+<div class="acts" style="margin-top:12px">${btn('تحويل', 'doToReserve', pid, 'p')}${btn('إلغاء', 'closeModal')}</div></div>`);
+}
+const month0 = () => new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime();
+function rsvList() {
+  const t = normName(rsvSearch);
+  return D.reserve.filter(p => !t || normName(p.name).includes(t) || (p.code || '').includes(rsvSearch.trim())).slice().reverse();
+}
+function rsvRows() {
+  const a = rsvList();
+  if (!a.length) return '<div class="empty">المخزون الاحتياطي فارغ. أضف سلعة، ولن تظهر في البيع حتى تحوّلها</div>';
+  return a.map(p => `<div class="r item">
+<input type="checkbox" class="rsel" data-id="${p.id}" ${rsvSel.has(p.id) ? 'checked' : ''} ${p.qty > 0 ? '' : 'disabled'} aria-label="تحديد">
+${thumb(p)}
+<div class="r-main"><b class="nm"><bdi>${esc(p.name)}</bdi></b><div class="meta"><span class="tag ${p.qty <= 0 ? 'bad' : p.qty <= p.min ? 'warn' : 'ok'}">الكمية: ${fmtQty(p.qty)} ${esc(p.unit)}</span><span class="tag">الشراء: ${moneyPlain(p.cost)}</span><span class="price">${money(p.price)}</span>${p.code ? `<span class="tag"><bdi>${esc(p.code)}</bdi></span>` : ''}${findSame(D.products, p) ? '<span class="tag ac">موجود في البيع</span>' : ''}</div></div>
+<div class="r-act"><input type="number" class="prod-qty-in" id="rq_${p.id}" step="any" min="0" value="${p.qty}" aria-label="الكمية">${btn('تحويل ←', 'rsvMove', p.id, 'sm ok')}${btn('تعديل', 'rsvEditBtn', p.id, 'sm')}${btn('حذف', 'rsvDel', p.id, 'sm danger')}</div></div>`).join('');
+}
+function viewReserve() {
+  const R = D.reserve, e = rsvEdit ? R.find(x => x.id === rsvEdit) : null;
+  const cost = sumBy(R, p => p.qty * p.cost), sale = sumBy(R, p => p.qty * p.price);
+  const mv = D.history.filter(h => h.t.startsWith('r_') && h.ts >= month0() && h.q);
+  const came = mv.filter(h => h.q > 0 && h.t !== 'r_del'), went = mv.filter(h => h.q < 0);
+  const low = D.products.filter(p => p.qty <= (p.min || 0)).map(p => ({ p, r: findSame(R, p) })).filter(x => x.r && x.r.qty > 0);
+  const card = (t, v, s = '', c = '') => `<div class="st ${c}"><div class="sh"><span>${t}</span></div><strong>${v}</strong>${s ? `<small>${s}</small>` : ''}</div>`;
+  return `<div class="ph"><div><h1>المخزون الاحتياطي</h1><p>مخزن ثانٍ لا يظهر في البيع، وتحوّل منه بضغطة زر</p></div>
+<div class="acts">${btn('＋ سلعة احتياطية', 'rsvNew', '', 'p')}${btn('📷 مسح باركود', 'scanPage', 'reserve')}${btn('⬇️ تصدير CSV', 'rsvCsv')}</div></div>
+<div class="stats">${card('قيمة المخزون (شراء)', money(cost), `قيمة البيع: ${moneyPlain(sale)}`, 'dk')}
+${card('عدد السلع', R.length, `${fmtQty(sumBy(R, p => p.qty))} وحدة`)}
+${card('دخل هذا الشهر', money(sumBy(came, h => h.v || 0)), `${fmtQty(sumBy(came, h => h.q))} وحدة`, 'ok-card')}
+${card('خرج هذا الشهر', money(sumBy(went, h => h.v || 0)), `${fmtQty(Math.abs(sumBy(went, h => h.q)))} وحدة`, 'warn-card')}
+${card('ربح متوقع', money(sale - cost))}</div>
+${low.length ? `<div class="card"><h2><span>⚡ ناقصة في البيع ومتوفرة في الاحتياطي (${low.length})</span>${btn('تحويل الكل', 'rsvFill', '', 'sm ok')}</h2>${low.map(x => `<div class="r"><div class="r-main"><b><bdi>${esc(x.p.name)}</bdi></b><br><small>في البيع: ${fmtQty(x.p.qty)} · في الاحتياطي: ${fmtQty(x.r.qty)}</small></div>${btn('تحويل', 'rsvMoveAll', x.r.id, 'sm ok')}</div>`).join('')}</div>` : ''}
+${rsvForm || e ? `<div class="card"><h2><span>${e ? '✏️ تعديل سلعة احتياطية' : '＋ إضافة سلعة احتياطية'}</span>${btn('إغلاق', 'rsvClose', '', 'xs')}</h2><div class="g">
+<label class="fld">اسم المنتج *<input id="r_name" value="${esc(e?.name || '')}" list="prodNames"></label>
+<datalist id="prodNames">${D.products.map(p => `<option value="${esc(p.name)}">`).join('')}</datalist>
+<label class="fld">الباركود<span class="acts"><input id="r_code" dir="ltr" value="${esc(e?.code || '')}" style="flex:1">${scanBtn('r_code')}</span></label>
+<label class="fld">وحدة القياس<select id="r_unit">${UNITS.map(u => `<option ${(e?.unit || 'قطعة') === u ? 'selected' : ''}>${u}</option>`).join('')}</select></label>
+<label class="fld">سعر الشراء<input id="r_cost" type="number" step="any" min="0" value="${e ? e.cost : ''}"></label>
+<label class="fld">سعر البيع<input id="r_price" type="number" step="any" min="0" value="${e ? e.price : ''}"></label>
+<label class="fld">${e ? 'الكمية' : 'الكمية الداخلة'}<input id="r_qty" type="number" step="any" min="0" value="${e ? e.qty : ''}"></label>
+<label class="fld">تنبيه عند كمية<input id="r_min" type="number" step="any" min="0" value="${e ? e.min : ''}"></label>
+${imgField(pending.form === 'r' && pending.img ? pending.img : e?.img)}
+${btn('💾 حفظ', 'rsvSave', '', 'p')}</div></div>` : ''}
+<div class="card"><div class="tools"><input id="rsvSearch" type="search" placeholder="🔍 ابحث بالاسم أو الباركود" value="${esc(rsvSearch)}">${btn('تحديد الكل', 'rsvAll', '', 'sm')}${btn('⇦ تحويل المحدد إلى البيع', 'rsvBulk', '', 'sm ok')}</div><div id="rsvRes">${rsvRows()}</div></div>
+<div class="card"><h2><span>آخر حركات الاحتياطي</span>${btn('السجل الكامل', 'tab', 'history', 'xs')}</h2>${D.history.filter(h => h.t.startsWith('r_')).slice(-8).reverse().map(histRow).join('') || '<div class="empty">لا توجد حركات بعد</div>'}</div>`;
+}
+
+/* ----- صفحة السجل ----- */
+const HT = {
+  p_add: ['📦', 'منتج جديد'], p_in: ['⬆️', 'دخول للمخزون'], p_out: ['⬇️', 'خروج من المخزون'], p_del: ['🗑️', 'حذف منتج'], p_price: ['🏷️', 'تغيير سعر البيع'], p_cost: ['🏷️', 'تغيير سعر الشراء'],
+  r_add: ['🏬', 'سلعة احتياطية جديدة'], r_in: ['⬆️', 'دخول للاحتياطي'], r_out: ['⬇️', 'خروج من الاحتياطي'], r_del: ['🗑️', 'حذف من الاحتياطي'], r_price: ['🏷️', 'سعر البيع (احتياطي)'], r_cost: ['🏷️', 'سعر الشراء (احتياطي)'],
+  sale: ['🧾', 'بيع'], sale_edit: ['✏️', 'تعديل فاتورة بيع'], sale_del: ['❌', 'حذف فاتورة بيع'], buy: ['🚚', 'شراء'], buy_edit: ['✏️', 'تعديل فاتورة شراء'], buy_del: ['❌', 'حذف فاتورة شراء'],
+  expense: ['💸', 'مصروف'], expense_del: ['❌', 'حذف مصروف'], pay: ['💳', 'دفعة'], pay_del: ['❌', 'حذف دفعة'],
+};
+function histRow(h) {
+  const [ic, label] = HT[h.t] || ['•', h.t];
+  const money1 = /price|cost|_edit/.test(h.t);
+  const change = h.from !== undefined ? `${money1 ? moneyPlain(h.from) : fmtQty(h.from)} ← ${money1 ? moneyPlain(h.to) : fmtQty(h.to)}` : h.q ? (h.q > 0 ? '+' : '') + fmtQty(h.q) : '';
+  return `<div class="r"><span class="hic">${ic}</span><div class="r-main"><b>${label}</b> <bdi>${esc(h.n)}</bdi> ${h.ref ? `<span class="tag ac">${h.ref}</span>` : ''}<div class="meta"><span class="tag"><bdi>${new Date(h.ts).toLocaleTimeString('en-GB')}</bdi></span>${h.why ? `<span class="tag">${esc(h.why)}</span>` : ''}${h.by ? `<span class="tag">👤 <bdi>${esc(h.by)}</bdi></span>` : ''}</div></div><div class="hval">${change ? `<b><bdi>${change}</bdi></b>` : ''}${h.v ? `<small>${money(h.v)}</small>` : ''}</div></div>`;
+}
+let histKind = '', histQ = '', histDay = '', histN = 100;
+const HKINDS = [['', 'الكل'], ['p_', 'مخزون البيع'], ['r_', 'الاحتياطي'], ['sale', 'المبيعات'], ['buy', 'المشتريات'], ['expense', 'المصاريف'], ['pay', 'الدفعات']];
+const histList = () => D.history.filter(h => (!histKind || h.t.startsWith(histKind)) && (!histQ || normName(h.n + ' ' + (h.ref || '') + ' ' + h.by).includes(normName(histQ))) && (!histDay || new Date(h.ts).toLocaleDateString('en-CA') === histDay)).slice().reverse();
+function histRows() {
+  const a = histList(); let day = '', out = '';
+  for (const h of a.slice(0, histN)) {
+    const d = new Date(h.ts).toLocaleDateString('en-GB');
+    if (d !== day) { day = d; out += `<h3 class="day"><bdi>${d}</bdi></h3>`; }
+    out += histRow(h);
+  }
+  return (out || '<div class="empty">لا توجد عمليات</div>') + (a.length > histN ? btn(`عرض المزيد (${a.length - histN})`, 'histMore') : '');
+}
+const viewHistory = () => `<div class="ph"><div><h1>سجل العمليات</h1><p>كل ما دخل وخرج وتغيّر، ولا يمكن مسحه</p></div><div class="acts">${btn('⬇️ تصدير CSV', 'histCsv')}</div></div>
+<div class="card"><div class="tools"><input id="histQ" type="search" placeholder="🔍 ابحث باسم المنتج أو الزبون أو البائع" value="${esc(histQ)}"><input id="histDay" type="date" value="${histDay}"></div>
+<div class="chips">${HKINDS.map(([k, l]) => btn(l, 'histKind', k, 'chip' + (histKind === k ? ' on' : ''))).join('')}</div><div id="histRes">${histRows()}</div></div>`;
+
+/* ----- مبيعات الصفحة الأولى ----- */
+let sq = '', sper = 'today', sseller = '', ssort = 'new', sN = 25;
+function salesFiltered() {
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const from = { today: d0.getTime(), week: d0.getTime() - 6 * 864e5, month: month0(), all: 0 }[sper];
+  return D.sales.filter(s => s.at >= from && (!sseller || (s.seller || '') === sseller) && (!sq || normName(s.name + ' ' + (s.seller || '') + ' ' + s.no).includes(normName(sq))))
+    .sort((a, b) => ssort === 'value' ? b.total - a.total : b.at - a.at);
+}
+function salesRows() {
+  const a = salesFiltered();
+  const head = `<div class="sum-line"><span>عدد الفواتير: <b>${a.length}</b></span><span>المجموع: <b>${money(sumBy(a, s => s.total))}</b></span></div>`;
+  if (!a.length) return head + '<div class="empty">لا توجد مبيعات في هذه الفترة</div>';
+  return head + `<div class="twrap"><table class="dt"><thead><tr><th>الفاتورة</th><th>التوقيت</th><th>البائع</th><th>المشتري</th><th>القيمة</th><th>الحالة</th><th></th></tr></thead><tbody>${a.slice(0, sN).map(s => `<tr>
+<td><b>#${String(s.no).padStart(4, '0')}</b></td><td><bdi>${nowStr(s.at)}</bdi>${s.editedAt ? '<br><small>معدّلة</small>' : ''}</td><td><bdi>${esc(s.seller || '—')}</bdi></td><td><bdi>${esc(s.name)}</bdi></td><td><b>${money(s.total)}</b></td>
+<td>${s.paid < s.total ? `<span class="tag bad">باقي ${moneyPlain(s.total - s.paid)}</span>` : '<span class="tag ok">خالص</span>'}</td>
+<td><div class="r-act" style="flex-wrap:nowrap">${btn('عرض', 'viewSale', s.id, 'xs p')}${btn('تعديل', 'editSale', s.id, 'xs')}</div></td></tr>`).join('')}</tbody></table></div>` + (a.length > sN ? btn(`عرض المزيد (${a.length - sN})`, 'salesMore') : '');
+}
+const salesCard = () => {
+  const sellers = [...new Set(D.sales.map(s => s.seller).filter(Boolean))];
+  return `<div class="card"><h2><span>🧾 المبيعات</span>${btn('كل الفواتير', 'tab', 'invoices', 'xs')}</h2>
+<div class="chips">${[['today', 'اليوم'], ['week', '7 أيام'], ['month', 'هذا الشهر'], ['all', 'الكل']].map(([k, l]) => btn(l, 'sper', k, 'chip' + (sper === k ? ' on' : ''))).join('')}</div>
+<div class="tools"><input id="sq" type="search" placeholder="🔍 المشتري أو البائع أو رقم الفاتورة" value="${esc(sq)}"><select id="sseller"><option value="">كل البائعين</option>${sellers.map(s => `<option ${sseller === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select><select id="ssort"><option value="new">الأحدث أولاً</option><option value="value" ${ssort === 'value' ? 'selected' : ''}>الأعلى قيمة</option></select></div>
+<div id="salesRes">${salesRows()}</div></div>`;
+};
+function viewHomeV2() {
+  const h = viewHome(), cut = h.lastIndexOf('<div class="card">');
+  return updateBanner() + h.slice(0, cut) + salesCard();
+}
+
+/* ----- Bon de commande ----- */
+let bcShown = null, bcForm = false, bcDraft = { id: null, supplier: '', notes: '', lines: [] };
+const bcTotal = l => sumBy(l, x => x.qty * x.cost);
+function bcPaper(o) {
+  const ar = D.invoiceLang === 'ar', sup = D.suppliers.find(s => s.id === o.supplier) || {};
+  const priced = bcTotal(o.lines) > 0;
+  return `<div class="paper printable" dir="${ar ? 'rtl' : 'ltr'}" data-noi18n><div class="top"><div><h2><bdi>${esc(D.shop)}</bdi></h2>${[D.activity, D.addr, D.tel, D.rc && 'RC: ' + D.rc, D.nif && 'NIF: ' + D.nif].filter(Boolean).map(x => `<span class="pline"><bdi>${esc(x)}</bdi></span>`).join('')}</div>
+<div><h2>${ar ? 'وصل طلبية' : 'BON DE COMMANDE'}</h2><b>N° ${String(o.no).padStart(4, '0')}/${o.date.slice(0, 4)}</b><span class="pline">${ar ? 'التاريخ' : 'Date'} : ${fmtDate(o.date)}</span><div class="cli">${ar ? 'المورد' : 'FOURNISSEUR'}</div><b><bdi>${esc(o.sname)}</bdi></b>${sup.phone ? `<span class="pline"><bdi>${esc(sup.phone)}</bdi></span>` : ''}</div></div>
+<table><thead><tr><th>#</th><th>${ar ? 'التعيين' : 'Désignation'}</th><th>${ar ? 'الكمية' : 'Quantité'}</th>${priced ? `<th>${ar ? 'سعر الوحدة' : 'Prix U.'}</th><th>${ar ? 'المبلغ' : 'Montant'}</th>` : ''}</tr></thead><tbody>${o.lines.map((l, i) => `<tr><td>${i + 1}</td><td><bdi>${esc(l.name)}</bdi></td><td>${fmtQty(l.qty)}</td>${priced ? `<td>${moneyDA(l.cost)}</td><td>${moneyDA(l.qty * l.cost)}</td>` : ''}</tr>`).join('')}</tbody></table>
+${priced ? `<div class="foot"><div></div><div class="sum"><div class="tot"><span>${ar ? 'المجموع' : 'Total'}</span><span>${moneyDA(bcTotal(o.lines))}</span></div></div></div>` : ''}
+${o.notes ? `<p><bdi>${esc(o.notes)}</bdi></p>` : ''}<div class="sign"><span>${ar ? 'الختم والتوقيع' : 'Cachet et signature'}</span></div>
+<div class="noprint acts" dir="rtl" style="margin-top:12px">${btn('🖨️ طباعة', 'printDoc', '', 'p')}${btn('💬 إرسال واتساب', 'bcShare', o.id)}${btn(ar ? 'بالفرنسية' : 'بالعربية', 'toggleInvLang')}${btn('إغلاق', 'bcShow', '')}</div></div>`;
+}
+function viewBc() {
+  const shown = D.orders.find(o => o.id === bcShown);
+  return `<div class="ph"><div><h1>Bon de commande</h1><p>حضّر طلبيتك للمورد، اطبعها أو أرسلها، ثم استلمها في المخزون</p></div><div class="acts">${btn('＋ طلبية جديدة', 'bcNew', '', 'p')}${btn('⚡ من المنتجات الناقصة', 'bcAuto')}</div></div>
+${shown ? bcPaper(shown) : ''}
+${bcForm ? `<div class="card"><h2><span>${bcDraft.id ? '✏️ تعديل الطلبية' : '＋ طلبية جديدة'}</span>${btn('إغلاق', 'bcClose', '', 'xs')}</h2>
+<label class="fld">المورد *<input id="bcSup" list="supNames" value="${esc(bcDraft.supplier)}" placeholder="اختر أو اكتب اسم المورد"></label><datalist id="supNames">${D.suppliers.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist>
+<div class="g" style="margin-top:10px"><label class="fld">المنتج<input id="bcName" list="bcProds"></label><datalist id="bcProds">${D.products.map(p => `<option value="${esc(p.name)}">`).join('')}</datalist><label class="fld">الكمية<input id="bcQty" type="number" step="any" min="0" value="1"></label><label class="fld">سعر الشراء (اختياري)<input id="bcCost" type="number" step="any" min="0"></label>${btn('＋ إضافة', 'bcAdd')}</div>
+${bcDraft.lines.map((l, i) => `<div class="r"><div class="r-main"><b><bdi>${esc(l.name)}</bdi></b>${l.id ? '' : ' <span class="tag warn">منتج جديد</span>'}</div><bdi>${fmtQty(l.qty)} × ${moneyPlain(l.cost)}</bdi>${btn('✕', 'bcRm', i, 'xs danger')}</div>`).join('') || '<div class="empty">أضف المنتجات المطلوبة</div>'}
+<label class="fld" style="margin:8px 0">ملاحظة<input id="bcNotes" value="${esc(bcDraft.notes)}"></label>${btn('💾 حفظ الطلبية', 'bcSave', '', 'p')}</div>` : ''}
+<div class="card"><h2>الطلبيات (${D.orders.length})</h2>${D.orders.slice().reverse().map(o => `<div class="r item"><div class="r-main"><b class="nm">BC #${String(o.no).padStart(4, '0')} — <bdi>${esc(o.sname)}</bdi></b><div class="meta"><span class="tag">${fmtDate(o.date)}</span><span class="tag">${o.lines.length} أصناف</span><span class="price">${money(bcTotal(o.lines))}</span></div></div><div class="r-act">${btn('عرض / طباعة', 'bcShow', o.id, 'sm p')}${btn('تعديل', 'bcEdit', o.id, 'sm')}${btn('✅ استلام', 'receiveOrder', o.id, 'sm ok')}${btn('حذف', 'delOrder', o.id, 'sm danger')}</div></div>`).join('') || '<div class="empty">لا توجد طلبيات</div>'}</div>`;
+}
+
+/* ----- المحادثة مع المطور، والتحديثات ----- */
+let chatMsgs = null, unread = 0, latest = rd('shop-latest', null), releases = rd('shop-releases', []);
+const newer = () => !PLAY && latest && latest.version > APP_VERSION;
+const dlUrl = r => /Windows/.test(navigator.userAgent) ? r.windows : r.android;
+const updateBanner = () => newer() ? `<button type="button" class="strip upd" data-a="tab" data-i="updates"><span><b>🚀 يوجد تحديث جديد: الإصدار ${esc(latest.name)}</b> — اضغط لتنزيله</span><span>←</span></button>` : '';
+function chatRows() {
+  if (chatMsgs === null) return '<div class="empty">جارٍ التحميل…</div>';
+  return chatMsgs.map(m => `<div class="bub ${m.from_dev ? 'them' : 'me'}"><p><bdi>${esc(m.body)}</bdi></p><small>${m.from_dev ? 'المطور' : 'أنت'} · <bdi>${nowStr(Date.parse(m.created_at))}</bdi></small></div>`).join('') || '<div class="empty">اكتب رسالتك للمطور: مشكلة، استفسار، أو طلب ترقية</div>';
+}
+function viewChat() {
+  if (!lic) return `<div class="card"><h2>المحادثة مع المطور</h2><p>المحادثة داخل التطبيق متاحة بعد إدخال كود التفعيل.</p><button type="button" class="p" data-c="open">✉️ أرسل رسالة</button></div>`;
+  return `<div class="ph"><div><h1>المحادثة مع المطور</h1><p>يصلك الرد هنا مع إشعار</p></div><div class="acts">${btn('🔄 تحديث', 'chatLoad')}${PLAY ? '' : '<button type="button" data-c="plans">⭐ طلب ترقية</button>'}</div></div>
+<div class="card"><div id="chatBox">${chatRows()}</div><form id="chatForm" class="tools"><input id="chatIn" maxlength="2000" placeholder="اكتب رسالتك…" autocomplete="off"><button class="p">إرسال</button></form></div>`;
+}
+const scrollChat = () => { const b = $('chatBox'); if (b) b.scrollTop = b.scrollHeight; };
+async function loadChat() {
+  if (!lic) return;
+  try { const r = await api({ action: 'chat', token: lic.token }); chatMsgs = r.messages; unread = 0; badges(); }
+  catch (e) { chatMsgs = chatMsgs || []; say(errText(e), 'err'); }
+  const b = $('chatBox'); if (b) { b.innerHTML = chatRows(); scrollChat(); }
+}
+function viewUpdates() {
+  return `<div class="ph"><div><h1>التحديثات</h1><p>إصدارك الحالي: ${APP_NAME}</p></div><div class="acts">${btn('🔄 فحص التحديثات', 'relLoad', '', 'p')}</div></div>
+${releases.map(r => `<div class="card"><h2><span>الإصدار ${esc(r.name)} ${r.version === APP_VERSION ? '<span class="tag ok">المثبّت</span>' : r.version > APP_VERSION ? '<span class="tag bad">جديد</span>' : ''}</span><small><bdi>${fmtDate(String(r.created_at).slice(0, 10))}</bdi></small></h2>${r.notes ? `<p style="white-space:pre-wrap">${esc(r.notes)}</p>` : ''}<div class="acts">${r.android ? btn('⬇️ تنزيل للهاتف (APK)', 'dl', r.android, dlUrl(r) === r.android ? 'p' : '') : ''}${r.windows ? btn('⬇️ تنزيل للحاسوب (Windows)', 'dl', r.windows, dlUrl(r) === r.windows ? 'p' : '') : ''}</div></div>`).join('') || '<div class="card empty">لا توجد إصدارات منشورة بعد</div>'}`;
+}
+async function loadReleases() {
+  try { releases = (await api({ action: 'releases' })).releases; wr('shop-releases', releases); latest = releases[0] || null; wr('shop-latest', latest); if (tab === 'updates') render(); else badges(); }
+  catch (e) { say(errText(e), 'err'); }
+}
+async function ping() {
+  const me = lic;
+  if (!me || SUPPORT || me.mode === 'off' || document.hidden || !navigator.onLine) return;
+  try {
+    const r = await api({ action: 'ping', token: me.token }); if (lic !== me) return;
+    const moreChat = r.unread > unread, had = newer();
+    unread = r.unread; latest = r.release; wr('shop-latest', latest);
+    if (moreChat) { say('📩 وصلك رد من المطور', 'ok'); if (tab === 'chat') loadChat(); }
+    if (!had && newer()) say('🚀 يوجد تحديث جديد', 'ok');
+    badges(); if (!had && newer() && tab === 'home' && !typing()) render();
+  } catch {}
+}
+setInterval(ping, 90000);
+document.addEventListener('visibilitychange', ping);
+
+/* ----- ربط الهاتف بـ QR ----- */
+let pairTimer;
+async function showPair() {
+  if (!lic) return say('الربط متاح بعد تفعيل البرنامج', 'err');
+  say('جارٍ تحضير الرمز…');
+  if (lic.mode !== 'off') await sync(true);
+  try {
+    const r = await api({ action: 'pairNew', token: lic.token });
+    const m = new ZXing.QRCodeWriter().encode('TASYIR:' + r.pair, ZXing.BarcodeFormat.QR_CODE, 0, 0, new Map([[ZXing.EncodeHintType.MARGIN, 2]]));
+    const c = document.createElement('canvas'), n = m.getWidth(), k = Math.floor(320 / n); c.width = c.height = n * k;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m.get(x, y)) g.fillRect(x * k, y * k, k, k);
+    openModal(`<div class="modal" style="text-align:center"><div class="modal-hd"><h2>📱 ربط الهاتف</h2>${btn('✕', 'closeModal', '', 'ghost sm')}</div><p>في الهاتف: افتح التطبيق واضغط «الدخول بمسح QR» ثم وجّه الكاميرا إلى هذا الرمز</p><img class="qr" alt="QR" src="${c.toDataURL()}"><p><small>صالح لمرة واحدة ولمدة <b id="pairLeft">5:00</b> · لا تشاركه مع أحد</small></p>${lic.mode === 'off' ? '<p class="alert-inline">المزامنة مقفلة لهذا الحساب، فلن تنتقل البيانات إلى الهاتف</p>' : ''}</div>`);
+    const end = Date.now() + 300000; clearInterval(pairTimer);
+    pairTimer = setInterval(() => { const e = $('pairLeft'), s = Math.round((end - Date.now()) / 1000); if (!e || s < 0) { clearInterval(pairTimer); if (e) closeModal(); return; } e.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+  } catch (e) { say(errText(e), 'err'); }
+}
+function scanLogin() {
+  const pass = $('gp')?.value || '';
+  openScanner(async code => {
+    if (!code.startsWith('TASYIR:')) return gmsg('هذا ليس رمز ربط من البرنامج');
+    gmsg('جارٍ الربط…');
+    try {
+      const r = await api({ action: 'activate', pair: code.slice(7), device: dev, label: devLabel(), pass });
+      await activated(r, pass);
+      if (lic && lic.mode !== 'off') { await sync(true); render(); }
+    } catch (x) { gmsg(x.code ? errText(x) : 'حدث خطأ: ' + x.message); }
+  });
+}
+async function activated(r, pass) {
+  const id = r.account.id, old = rd('shop-cloud', {})[id];
+  const k = old ? old.k : (!Object.keys(rd('shop-cloud', {})).length ? 'shop-v1' : 'shop-u-' + id);
+  saveLic(id, { token: r.token, info: r.account, k, ph: await hash(id + '|' + pass), off: '' });
+  await enter(id);
+}
+
+/* ----- التنقل والزخرفة بعد كل رسم ----- */
+NAV[1][1].splice(1, 0, ['reserve', '🏬', 'المخزون الاحتياطي'], ['bc', '📝', 'Bon de commande']);
+NAV[2][1].push(['history', '🕘', 'سجل العمليات']);
+if (!SUPPORT) NAV[3][1].unshift(['chat', '💬', 'المحادثة مع المطور'], ...(PLAY ? [] : [['updates', '🚀', 'التحديثات']]));
+Object.assign(TITLES, { reserve: 'المخزون الاحتياطي', bc: 'Bon de commande', history: 'سجل العمليات', chat: 'المحادثة مع المطور', updates: 'التحديثات' });
+Object.assign(VIEWS, { home: viewHomeV2, reserve: viewReserve, bc: viewBc, history: viewHistory, chat: viewChat, updates: viewUpdates });
+function badges() {
+  const put = (sel, n) => document.querySelectorAll(sel).forEach(b => { b.querySelector('.badge-sb.v2')?.remove(); if (n) b.insertAdjacentHTML('beforeend', `<span class="badge-sb v2">${n}</span>`); });
+  put('#sb [data-i="chat"]', unread);
+  put('#sb [data-i="updates"]', newer() ? 1 : 0);
+  put('#hd [data-a="bell"]', unread + (newer() ? 1 : 0));
+}
+let lastTab = '';
+const baseRender = render;
+render = function () {
+  baseRender();
+  const hd = $('hd').querySelector('.hin');
+  if (hd) hd.insertAdjacentHTML('beforeend', uiButtons());
+  const foot = $('sb').querySelector('.sb-foot');
+  if (foot && !SUPPORT) foot.insertAdjacentHTML('afterbegin', `<button type="button" data-a="pair">📱 ربط الهاتف بـ QR</button>`);
+  if (foot) foot.insertAdjacentHTML('beforeend', `<div class="acts">${uiButtons()}</div><small>الإصدار ${APP_NAME}</small>`);
+  if (tab === 'products') {
+    const s = $('prodSearch'); if (s) s.insertAdjacentHTML('afterend', btn('📷 مسح باركود', 'scanPage', 'products', 'sm'));
+    const c = $('p_code');
+    if (c) {
+      c.insertAdjacentHTML('afterend', scanBtn('p_code'));
+      const save1 = $('v').querySelector('[data-a="saveProd"]');
+      save1.parentElement.insertAdjacentHTML('beforebegin', imgField(pending.form === 'p' && pending.img ? pending.img : D.products.find(x => x.id === editProdId)?.img));
+    }
+  }
+  if (tab === 'sell') $('sellSearch')?.insertAdjacentHTML('afterend', btn('📷 مسح', 'scanPage', 'sell', 'sm'));
+  if (tab === 'buy') $('buyProdSearch')?.insertAdjacentHTML('afterend', btn('📷 مسح', 'scanPage', 'buy', 'sm'));
+  if (tab === 'chat') scrollChat();
+  badges();
+  effects(tab !== lastTab); lastTab = tab;
+};
+
+/* ----- الأحداث ----- */
+function onV2(a, i, b, e) {
+  const twice = key => { if (armed !== key) { armed = key; b.textContent = 'تأكيد الحذف؟'; setTimeout(() => { if (armed === key) { armed = ''; render(); } }, 4000); return false; } armed = ''; return true; };
+  switch (a) {
+    case 'zoomImg': openModal(`<div class="modal" style="text-align:center"><img class="zoom" alt="" src="${imgs.get(i)}">${btn('إغلاق', 'closeModal')}</div>`); break;
+    case 'dropImg': pending = { ...pending, img: 'none' }; $('imgPrev').innerHTML = '<span class="thumb big none">📷</span>'; break;
+    case 'scanInto': openScanner(code => { const x = $(i); if (x) x.value = code; }); break;
+    case 'scanPage': SCAN[i](); break;
+    case 'closeScan': closeScanner(); break;
+    case 'toReserve': openToReserve(i); break;
+    case 'doToReserve': {
+      const p = D.products.find(x => x.id === i), q = round3(Math.min(p.qty, num('trQty')));
+      if (!(q > 0)) return say('أدخل كمية صحيحة', 'err');
+      let r = findSame(D.reserve, p);
+      if (!r) { r = { ...p, id: uid(), qty: 0 }; delete r.old; D.reserve.push(r); }
+      r.qty = round3(r.qty + q); p.qty = round3(p.qty - q); why = 'تحويل إلى الاحتياطي';
+      closeModal(); save(); render(); say('تم التحويل إلى الاحتياطي', 'ok'); break;
+    }
+    case 'rsvNew': rsvForm = true; rsvEdit = null; pending = { img: '', name: '', id: null, form: '' }; render(); break;
+    case 'rsvClose': rsvForm = false; rsvEdit = null; render(); break;
+    case 'rsvEditBtn': rsvEdit = i; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); break;
+    case 'rsvSave': {
+      const name = $('r_name').value.trim(), code = $('r_code').value.trim(), qty = round3(num('r_qty'));
+      if (!name) return say('أدخل اسم المنتج', 'err');
+      const f = { name, code, unit: $('r_unit').value, cost: round2(num('r_cost')), price: round2(num('r_price')), min: round3(num('r_min')) };
+      const cur = rsvEdit ? D.reserve.find(x => x.id === rsvEdit) : findSame(D.reserve, f);
+      if (cur && rsvEdit) Object.assign(cur, f, { qty });
+      else if (cur) { cur.qty = round3(cur.qty + qty); if (f.cost) cur.cost = f.cost; if (f.price) cur.price = f.price; say('السلعة موجودة، فأضيفت الكمية إليها'); }
+      else D.reserve.push({ id: uid(), ...f, qty });
+      pending = { ...pending, name: cur ? cur.name : name, id: cur?.id || null, form: 'r' };
+      rsvForm = false; rsvEdit = null; why = 'إدخال سلعة'; save(); render(); break;
+    }
+    case 'rsvMove': moveToSale([[i, num('rq_' + i)]]); break;
+    case 'rsvMoveAll': moveToSale([[i, null]]); break;
+    case 'rsvFill': moveToSale(D.products.filter(p => p.qty <= (p.min || 0)).map(p => findSame(D.reserve, p)).filter(Boolean).map(r => [r.id, null])); break;
+    case 'rsvAll': { const all = rsvList().filter(p => p.qty > 0); if (all.every(p => rsvSel.has(p.id))) rsvSel.clear(); else all.forEach(p => rsvSel.set(p.id, true)); $('rsvRes').innerHTML = rsvRows(); break; }
+    case 'rsvBulk': if (!rsvSel.size) return say('حدد المنتجات أولاً', 'err'); moveToSale([...rsvSel.keys()].map(id => [id, num('rq_' + id)])); break;
+    case 'rsvDel': if (!twice('rd:' + i)) return; D.reserve = D.reserve.filter(x => x.id !== i); rsvSel.delete(i); save(); render(); break;
+    case 'rsvCsv': downloadFile('reserve.csv', toCSV(['المنتج', 'الباركود', 'الكمية', 'الشراء', 'البيع'], D.reserve.map(p => [p.name, p.code, p.qty, p.cost, p.price])), 'text/csv;charset=utf-8'); break;
+    case 'histKind': histKind = i; histN = 100; render(); break;
+    case 'histMore': histN += 200; $('histRes').innerHTML = histRows(); break;
+    case 'histCsv': downloadFile('history.csv', toCSV(['التوقيت', 'العملية', 'الاسم', 'المرجع', 'الكمية', 'القيمة', 'بواسطة'], histList().map(h => [nowStr(h.ts), HT[h.t]?.[1] || h.t, h.n, h.ref || '', h.q ?? '', h.v ?? '', h.by])), 'text/csv;charset=utf-8'); break;
+    case 'sper': sper = i; sN = 25; render(); break;
+    case 'salesMore': sN += 50; $('salesRes').innerHTML = salesRows(); break;
+    case 'viewSale': goTab('invoices', { shownSaleId: i }); break;
+    case 'bcNew': bcForm = true; bcShown = null; bcDraft = { id: null, supplier: '', notes: '', lines: [] }; render(); break;
+    case 'bcClose': bcForm = false; render(); break;
+    case 'bcAuto': {
+      const low = D.products.filter(p => p.qty <= (p.min || 0));
+      if (!low.length) return say('لا توجد منتجات ناقصة');
+      bcForm = true; bcShown = null; bcDraft = { id: null, supplier: '', notes: '', lines: low.map(p => ({ id: p.id, name: p.name, unit: p.unit, qty: Math.max(1, round3((p.min || 5) * 2 - p.qty)), cost: p.cost || 0 })) }; render(); break;
+    }
+    case 'bcAdd': {
+      const name = $('bcName').value.trim(), qty = round3(num('bcQty'));
+      if (!name || !(qty > 0)) return say('اختر المنتج والكمية', 'err');
+      const p = findSame(D.products, { name }), ex = bcDraft.lines.find(l => normName(l.name) === normName(name));
+      if (ex) ex.qty = round3(ex.qty + qty);
+      else bcDraft.lines.push({ id: p?.id || '', name: p?.name || name, unit: p?.unit || 'قطعة', qty, cost: round2(num('bcCost') || p?.cost || 0) });
+      bcDraft.supplier = $('bcSup').value; bcDraft.notes = $('bcNotes').value; render(); $('bcName').focus(); break;
+    }
+    case 'bcRm': bcDraft.supplier = $('bcSup').value; bcDraft.notes = $('bcNotes').value; bcDraft.lines.splice(+i, 1); render(); break;
+    case 'bcSave': {
+      const sname = $('bcSup').value.trim();
+      if (!sname) return say('أدخل اسم المورد', 'err');
+      if (!bcDraft.lines.length) return say('أضف منتجاً واحداً على الأقل', 'err');
+      let s = D.suppliers.find(x => normName(x.name) === normName(sname));
+      if (!s) { s = { id: uid(), name: sname, phone: '', addr: '', notes: '', paid: 0 }; D.suppliers.push(s); }
+      const data = { supplier: s.id, sname: s.name, notes: $('bcNotes').value.trim(), lines: bcDraft.lines.map(l => ({ ...l })), total: round2(bcTotal(bcDraft.lines)) };
+      let o = D.orders.find(x => x.id === bcDraft.id);
+      if (o) Object.assign(o, data); else D.orders.push(o = { id: uid(), no: nextNo('order'), date: today(), ...data });
+      bcForm = false; bcShown = o.id; save(); render(); say('تم حفظ الطلبية', 'ok'); break;
+    }
+    case 'bcShow': bcShown = i || null; render(); window.scrollTo({ top: 0 }); break;
+    case 'bcEdit': { const o = D.orders.find(x => x.id === i); bcForm = true; bcShown = null; bcDraft = { id: o.id, supplier: o.sname, notes: o.notes || '', lines: o.lines.map(l => ({ ...l })) }; render(); break; }
+    case 'bcShare': {
+      const o = D.orders.find(x => x.id === i), s = D.suppliers.find(x => x.id === o.supplier);
+      let t = String(s?.phone || '').replace(/\D/g, ''); if (/^0\d{9}$/.test(t)) t = '213' + t.slice(1);
+      const text = `Bon de commande N° ${String(o.no).padStart(4, '0')} — ${D.shop}\n` + o.lines.map(l => `- ${l.name} × ${fmtQty(l.qty)}`).join('\n');
+      openUrl('https://wa.me/' + t + '?text=' + encodeURIComponent(text)); break;
+    }
+    case 'pair': $('sb').classList.remove('open'); showPair(); break;
+    case 'chatLoad': loadChat(); break;
+    case 'relLoad': loadReleases(); break;
+    case 'dl': openUrl(i); break;
+    case 'theme': setTheme(document.documentElement.dataset.theme === 'dark' ? '' : 'dark'); break;
+    case 'lang': nextLang(); break;
+  }
+}
+const openUrl = u => { if (window.Android) location.href = u; else window.open(u, '_blank', 'noopener'); };
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'tab') {
+    closeScanner();
+    if (b.dataset.i === 'chat') setTimeout(loadChat);
+    if (b.dataset.i === 'updates') setTimeout(loadReleases);
+  }
+  if (a === 'saveProd') pending = { ...pending, name: $('p_name').value.trim(), id: editProdId, form: 'p' };
+  /* استلام طلبية فيها منتج جديد: يُنشأ أولاً حتى تدخل كميته */
+  if (a === 'receiveOrder') {
+    const o = D.orders.find(x => x.id === b.dataset.i);
+    const fresh = o ? o.lines.filter(l => !D.products.some(p => p.id === l.id)) : [];
+    if (fresh.filter(l => !findSame(D.products, l)).length + D.products.length > limit() && fresh.length) { e.stopImmediatePropagation(); return say(`وصلت إلى حد ${limit()} منتجاً`, 'err'); }
+    fresh.forEach(l => { let p = findSame(D.products, l); if (!p) { p = { id: uid(), name: l.name, code: '', cat: '', unit: l.unit, cost: l.cost, price: l.cost, qty: 0, min: 0, supplier: o.supplier, notes: '' }; D.products.push(p); } l.id = p.id; });
+    if (fresh.length) setTimeout(() => say('تنبيه: حدد سعر البيع للمنتجات الجديدة'), 600);
+  }
+  onV2(a, b.dataset.i || '', b, e);
+}, true);
+document.addEventListener('input', e => {
+  const id = e.target.id, v = e.target.value;
+  if (id === 'rsvSearch') { rsvSearch = v; $('rsvRes').innerHTML = rsvRows(); }
+  else if (id === 'histQ') { histQ = v; $('histRes').innerHTML = histRows(); }
+  else if (id === 'sq') { sq = v; $('salesRes').innerHTML = salesRows(); }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.id === 'histDay') { histDay = t.value; $('histRes').innerHTML = histRows(); }
+  else if (t.id === 'sseller') { sseller = t.value; $('salesRes').innerHTML = salesRows(); }
+  else if (t.id === 'ssort') { ssort = t.value; $('salesRes').innerHTML = salesRows(); }
+  else if (t.classList.contains('rsel')) { if (t.checked) rsvSel.set(t.dataset.id, true); else rsvSel.delete(t.dataset.id); }
+  else if (t.id === 'pimg' && t.files[0]) {
+    try {
+      const data = await shrink(t.files[0]), id = uid() + uid().slice(-5);
+      imgPut(id, data); pending = { ...pending, img: id, form: tab === 'reserve' ? 'r' : 'p' };
+      $('imgPrev').innerHTML = `<img class="thumb big" src="${data}" alt="">`;
+    } catch { say('تعذر فتح الصورة', 'err'); }
+    t.value = '';
+  }
+});
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'chatForm') return;
+  e.preventDefault();
+  const i = $('chatIn'), body = i.value.trim(); if (!body || !lic) return;
+  i.value = '';
+  try { await api({ action: 'chatSend', token: lic.token, body }); await loadChat(); }
+  catch (x) { i.value = body; say(x.code === 'too_many' ? 'أرسلت رسائل كثيرة اليوم، حاول غداً' : errText(x), 'err'); }
+});
+
+/* ----- وضع الدعم: المطور داخل حساب الزبون ----- */
+function supportStart() {
+  K = 'shop-v1'; localStorage.setItem(K, JSON.stringify(SUPPORT.data));
+  loadStore(K); manualSync = false; lock(false); out.style.display = 'none'; render();
+  const bar = document.createElement('div'); bar.id = 'supbar';
+  bar.innerHTML = `<b>🛠️ داخل حساب: <bdi>${esc(SUPPORT.account.shop)}</bdi></b><span class="acts"><button type="button" class="ok sm" id="supSave">💾 حفظ في حساب الزبون</button><button type="button" class="sm" id="supExit">✖ خروج</button></span>`;
+  document.body.appendChild(bar);
+  let dirtyS = false; onSaved = () => { dirtyS = true; };
+  $('supSave').onclick = () => { if (!dirtyS) return say('لا توجد تعديلات'); parent.postMessage({ sup: 'save', data: D }, '*'); };
+  $('supExit').onclick = () => { if (!dirtyS || confirm('لم تحفظ التعديلات. خروج؟')) parent.postMessage({ sup: 'exit' }, '*'); };
+  addEventListener('message', ev => { if (ev.data?.sup === 'saved') { dirtyS = false; say('✅ حُفظ، وسيصل إلى الزبون عند مزامنته', 'ok'); } else if (ev.data?.sup === 'error') say(ev.data.text, 'err'); });
+}
+/* V2-END */
+
+if(SUPPORT)supportStart();else start();
 if(!window.Android&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 })();
 </script>
