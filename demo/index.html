@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>تسيير المحل | نسخة تجريبية</title><link rel="icon" href="../img/icon.png"><meta name="theme-color" content="#0a1630">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(../fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:400;src:url(../fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:700;src:url(../fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;src:url(../fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font:400 15px/1.6 Cairo,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;background:#0a1630;color:#fff;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top));flex:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.x{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#ffffff1c;font-size:19px}.t{margin-inline-end:auto;line-height:1.3;min-width:0}.t b{display:block;font-size:14px}.t small{color:#b9c6e4;font-size:12px}
+.s,.d{border:0;border-radius:10px;padding:6px 13px;font-weight:700;font-size:14px;white-space:nowrap}.s{background:#ffffff1c}.d{background:#ffc53d;color:#0a1630}
+iframe{flex:1;border:0;width:100%;background:#f5f7fc}
+ol{display:none;list-style:none;padding:4px 14px 12px;gap:7px;flex:none}ol.on{display:grid}li{display:flex;gap:9px;align-items:flex-start;background:#ffffff14;border-radius:11px;padding:7px 11px;line-height:1.5}li:before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;border:2px solid #ffffff66}li.ok{background:#0c4a37}li.ok:before{background:#34d399;border-color:#34d399}li small{display:block;color:#b9c6e4}
+</style>
+</head>
+<body>
+<header><a class="x" id="back" href="../" aria-label="الموقع">✕</a><div class="t"><b></b><small></small></div><button class="s" type="button" aria-expanded="false"></button><a class="d" href="../#dl"></a></header>
+<ol></ol>
+<iframe allow="camera"></iframe>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), q = new URLSearchParams(location.search), fr = q.get('lang') === 'fr';
+  const t = fr ? { a: 'Version d’essai', b: 'Magasin fictif, rien n’est gardé', s: 'À essayer', d: 'Télécharger', l: [['sale', 'Vendez un article', 'Vente, touchez +, puis « Valider la vente »'], ['ret', 'Faites un retour', 'Accueil, « Retour d’article »'], ['exp', 'Notez une dépense', 'Accueil, « Dépense »'], ['prod', 'Ajoutez un produit', 'Accueil, « Nouveau produit »']] }
+    : { a: 'نسخة تجريبية', b: 'محل وهمي، لا شيء يُحفظ', s: 'ماذا أجرّب؟', d: 'نزّل', l: [['sale', 'بِع سلعة', 'البيع، اضغط + ثم «إتمام البيع»'], ['ret', 'أرجع سلعة', 'الرئيسية، «إرجاع سلعة»'], ['exp', 'سجّل مصروفاً', 'الرئيسية، «مصروف»'], ['prod', 'أضف منتجاً', 'الرئيسية، «منتج جديد»']] };
+  const home = '../' + (fr ? 'fr/' : ''), ol = $('ol'), s = $('.s');
+  if (fr) { document.documentElement.lang = 'fr'; document.documentElement.dir = 'ltr'; document.title = 'Tasyir El Mahal | ' + t.a; }
+  $('.t b').textContent = t.a; $('.t small').textContent = t.b; $('.d').textContent = t.d; $('.d').href = home + '#dl'; $('#back').href = home;
+  const say = () => { const n = ol.querySelectorAll('.ok').length; s.textContent = n ? `${n === 4 ? '✓ ' : ''}${n}/4` : t.s; s.dir = n ? 'ltr' : 'auto'; };
+  for (const [k, a, b] of t.l) { const li = document.createElement('li'), d = document.createElement('div'), x = document.createElement('b'), y = document.createElement('small'); li.dataset.t = k; x.textContent = a; y.textContent = b; d.append(x, y); li.append(d); ol.append(li); }
+  s.onclick = () => s.setAttribute('aria-expanded', ol.classList.toggle('on')); say();
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data?.demo) return;
+    if (e.data.demo === 'go' && /^#[a-z]+$/.test(e.data.to)) location.href = home + e.data.to;
+    if (e.data.demo === 'done') { for (const k of e.data.list) ol.querySelector(`[data-t="${k}"]`)?.classList.add('ok'); say(); }
+  });
+  const lang = /^(ar|fr|en)$/.test(q.get('lang')) ? q.get('lang') : 'ar';
+  $('iframe').title = t.a; $('iframe').src = `app.html?lang=${lang}${q.get('theme') === 'dark' ? '&theme=dark' : ''}&v=15`;
+})();
+</script>
+</body></html>
