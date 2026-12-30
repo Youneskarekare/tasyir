@@ -47,6 +47,18 @@
     $('.nores').style.display = n ? 'none' : 'block';
   };
 
+  /* الأسعار كما هي الآن في لوحة المطور. fill هي نفسها في site.py */
+  let N = X.n; const fm = n => Number(n).toLocaleString('fr-FR'), word = (n, w) => w.length === 1 || n % 100 >= 3 && n % 100 <= 10 ? w[0] : n % 100 >= 11 ? w[1] : w[2];
+  const fill = s => s.replace(/\[\[(\w+)\|(.*?)\]\]/g, (m, k, t) => N[k] > 0 ? t.replace('#', fm(N[k])) : '').replace(/\{(\w+)(?:\|(.*?))?\}/g, (m, k, w) => fm(N[k]) + (w ? ' ' + word(N[k], w.split('|')) : ''));
+  const seen = new IntersectionObserver(l => {
+    if (!l.some(x => x.isIntersecting)) return; seen.disconnect();
+    post('api', { action: 'hello' }).then(r => r.json()).then(({ plans: p }) => {
+      if (!p) return; N = { ...N }; for (const k in N) if (Number.isFinite(p[k])) N[k] = p[k]; N.custom_from = Math.round(N.custom_min * N.custom_per100 / 100);
+      $$('.pl').forEach((c, i) => { const [a, b, d, t] = X.plans[i].map(fill), q = c.querySelector('a'); c.querySelector('h3').textContent = a; c.querySelector('b bdi').textContent = b; c.querySelector('p').innerHTML = d; if (t) q.dataset.text = t; });
+    }).catch(() => {});
+  }, { rootMargin: '900px' });
+  seen.observe($('#price'));
+
   /* سجل الإصدارات من الخادم */
   const log = $('.log');
   if (log) log.ontoggle = async () => {
@@ -70,7 +82,7 @@
     if (d.phone.replace(/\D/g, '').length < 8) { f.phone.focus(); return msg(X.phone, 'er'); }
     b.disabled = true; msg(X.wait);
     try {
-      const r = await post('messages', { action: 'send', first: d.first, last: d.last, phone: d.phone, body: `[${f.kind.selectedOptions[0].dataset.ar}] ${d.body}`.slice(0, 1000), shop: 'من الموقع', device: id });
+      const r = await post('messages', { action: 'send', first: d.first, last: d.last, phone: d.phone, body: `[${f.kind.selectedOptions[0].dataset.ar}] ${d.body}`.slice(0, 1000), shop: 'من الموقع', device: id, nowa: !!d.nowa });
       if (!r.ok) throw r.status; f.reset(); msg(X.sent, 'ok');
     } catch (x) { msg(x === 429 ? X.many : X.fail, 'er'); }
     b.disabled = false;
