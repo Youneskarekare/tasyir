@@ -8,7 +8,7 @@
 
   /* الخادم: من ملف التطبيق إن وُجد، فيبقى الموقع يعمل إذا تغير مكانه */
   const DEF = 'https://uhzolxycozqteccnhydh.supabase.co/functions/v1/api';
-  let srv; const api = () => srv ??= fetch(up + 'app/server.json').then(r => r.json()).then(j => String(j.api).startsWith('https://') ? j.api : DEF).catch(() => DEF);
+  let srv; const api = () => srv = srv || fetch(up + 'app/server.json').then(r => r.json()).then(j => String(j.api).startsWith('https://') ? j.api : DEF).catch(() => DEF);
   const post = async (fn, body) => fetch((await api()).replace(/\/api$/, '/' + fn), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
   /* التجربة الحية داخل الصفحة: لا تُحمَّل قبل الضغط */
