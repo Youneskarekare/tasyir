@@ -37,7 +37,7 @@ ol{display:none;list-style:none;padding:4px 14px 12px;gap:7px;flex:none}ol.on{di
     if (e.data.demo === 'done') { for (const k of e.data.list) ol.querySelector(`[data-t="${k}"]`)?.classList.add('ok'); say(); }
   });
   const lang = /^(ar|fr|en)$/.test(q.get('lang')) ? q.get('lang') : 'ar';
-  $('iframe').title = t.a; $('iframe').src = `app.html?lang=${lang}${q.get('theme') === 'dark' ? '&theme=dark' : ''}&v=17`;
+  $('iframe').title = t.a; $('iframe').src = `app.html?lang=${lang}${q.get('theme') === 'dark' ? '&theme=dark' : ''}&v=20`;
 })();
 </script>
 </body></html>
